@@ -1,0 +1,84 @@
+# Mahjong statistika
+
+Django aplikacija za vodenje statistike odigranih iger riichi mahjonga na dogodkih (turnirjih).
+
+- **Administracija** (`/admin/`, prijava potrebna): igralci, dogodki in igre.
+  - Igralec ima ID (samodejno) in ime. Igralci so skupni in lahko nastopajo na več dogodkih.
+  - Dogodek ima ime, datum, kraj, prijavljene igralce, pravila točkovanja in poljubno število iger.
+  - Igra ima datum in čas ter natanko 4 različne igralce dogodka z njihovimi končnimi točkami.
+- **Javne strani** (brez prijave):
+
+  | URL | Vsebina |
+  |---|---|
+  | `/` | seznam dogodkov |
+  | `/dogodek/<id>/` | lestvica dogodka: skupni rezultat, število iger, povprečna uvrstitev, število 1./2./3./4. mest |
+  | `/dogodek/<id>/igralec/<id>/` | igralec na dogodku: povzetek in vse njegove igre (uvrstitev, točke, rezultat, sprotni seštevek, soigralci) |
+
+Statistika se vodi ločeno za vsak dogodek.
+
+## Točkovanje
+
+Vnesejo se le končne točke. Uvrstitev in rezultat se vedno izračunata samodejno iz točk in pravil
+dogodka (ne shranjujeta se), zato sprememba pravil takoj velja za vse igre dogodka.
+
+- Rezultat = (končne točke − vračilo) / 1000 + uma (+ oka za 1. mesto), prikazan v tisočih z eno decimalko.
+- Privzeta so pravila **EMA**: začetne točke 30.000, vračilo 30.000 (brez oke), uma +15 / +5 / −5 / −15.
+  Vsa pravila so nastavljiva za vsak dogodek (npr. 25.000 / 30.000 z oko 20.000 za 1. mesto).
+- **Izenačenje:** izenačeni igralci si delijo boljšo uvrstitev in enakomerno razdelijo umo (in oko) mest, ki jih
+  zasedajo. Primer: 35.000 / 35.000 / 25.000 / 25.000 → uvrstitve 1, 1, 3, 3 in rezultati +15,0 / +15,0 / −15,0 / −15,0.
+- **Preverjanje vsote točk:** vsota končnih točk v igri mora biti 4 × začetne točke. Preverjanje je privzeto
+  vklopljeno in ga je mogoče za dogodek izklopiti.
+- Lestvica je razvrščena po skupnem rezultatu, nato po povprečni uvrstitvi. Igralci brez odigranih iger so na dnu.
+
+## Namestitev in zagon (PowerShell)
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+cd backend
+..\.venv\Scripts\python.exe manage.py migrate
+..\.venv\Scripts\python.exe manage.py createsuperuser
+..\.venv\Scripts\python.exe manage.py runserver
+```
+
+Javne strani so na <http://127.0.0.1:8000/>, administracija pa na <http://127.0.0.1:8000/admin/>.
+
+## Vnos podatkov
+
+1. **Igralci → Dodaj**: vnesite igralce. Novega igralca lahko dodate tudi z gumbom »+« ob izbiri igralcev na dogodku.
+2. **Dogodki → Dodaj**: vnesite ime in datum, izberite igralce in po potrebi prilagodite sklop »Točkovanje«.
+   Shranite dogodek.
+3. Na strani dogodka v sklopu »Igre« kliknite **»Dodaj igro«**. Dogodek je že izbran, izbira igralcev pa je
+   omejena na igralce dogodka. Vnesite datum in čas ter 4 igralce s končnimi točkami.
+   Gumb »Shrani in dodaj še eno« ohrani izbrani dogodek za hiter vnos več iger zapored.
+4. Ko shranjeno igro odprete (ali jo shranite z »Shrani in nadaljuj z urejanjem«), je pri vsakem igralcu prikazana
+   izračunana uvrstitev in rezultat. Javno lestvico odprete z gumbom »Poglej na strani« na strani dogodka.
+
+Igralca, ki že ima igre na dogodku, ni mogoče odstraniti z dogodka. Igralca z odigranimi igrami tudi ni mogoče
+izbrisati. Če ste igralcema v igri zamenjali točke, popravite točke, ne igralcev.
+
+## Testi
+
+```powershell
+cd backend
+..\.venv\Scripts\python.exe manage.py test statistika
+```
+
+## Struktura
+
+- `backend/tenkoshanko/`: nastavitve Django projekta (`LANGUAGE_CODE='sl'`, `TIME_ZONE='Europe/Ljubljana'`).
+- `backend/statistika/`: aplikacija.
+  - `models.py`: modeli.
+  - `scoring.py`: točkovanje.
+  - `stats.py`: lestvica in statistika igralca.
+  - `admin.py` in `forms.py`: administracija in preverjanje vnosa.
+  - `views.py`, `templates/` in `static/`: javne strani.
+  - `tests/`: testi.
+
+## Opombe
+
+- Osebje, ki ni superuser, potrebuje dovoljenja za vse modele aplikacije `statistika`, tudi za
+  »rezultate igralcev«, ki se urejajo znotraj igre.
+- Nekatera besedila administracije (npr. »- Select an option -« in sporočilo po shranjevanju) so v angleščini,
+  ker jih uradni slovenski prevod Djanga ne vsebuje.
+- Nastavitve (`SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`) so razvojne. Pred objavo na strežniku jih je treba prilagoditi.

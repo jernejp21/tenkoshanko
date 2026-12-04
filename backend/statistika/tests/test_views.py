@@ -1,0 +1,82 @@
+import datetime
+from fractions import Fraction
+
+from django.test import TestCase
+from django.urls import reverse
+
+from statistika.models import Event, Player
+from statistika.stats import event_standings
+
+from .utils import create_game
+
+
+class StatisticsTestCase(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.event = Event.objects.create(
+            name='Turnir', date=datetime.date(2025, 5, 3), location='Ljubljana'
+        )
+        cls.ana, cls.bojan, cls.cene, cls.darja, cls.eva = players = [
+            Player.objects.create(name=name) for name in ('Ana', 'Bojan', 'Cene', 'Darja', 'Eva')
+        ]
+        cls.event.players.set(players)
+        cls.outsider = Player.objects.create(name='Zunanji')
+        # +17,4 / +6,1 / -6,0 / -17,5
+        create_game(cls.event, {cls.ana: 32400, cls.bojan: 31100, cls.cene: 29000, cls.darja: 27500})
+        # Bojan and Cene tied for 1st (+15,0 each), Ana and Darja tied for 3rd (-15,0 each).
+        create_game(cls.event, {cls.ana: 25000, cls.bojan: 35000, cls.cene: 35000, cls.darja: 25000})
+
+
+class EventStandingsTests(StatisticsTestCase):
+    def test_standings(self):
+        self.assertEqual(
+            [
+                (s.player.name, s.rank, s.games, s.total, s.placement_counts, s.average_placement)
+                for s in event_standings(self.event)
+            ],
+            [
+                ('Bojan', 1, 2, 21100, [1, 1, 0, 0], Fraction(3, 2)),
+                ('Cene', 2, 2, 9000, [1, 0, 1, 0], 2),
+                ('Ana', 3, 2, 2400, [1, 0, 1, 0], 2),
+                ('Darja', 4, 2, -32500, [0, 0, 1, 1], Fraction(7, 2)),
+                ('Eva', None, 0, 0, [0, 0, 0, 0], None),
+            ],
+        )
+
+    def test_equal_totals_share_rank(self):
+        event = Event.objects.create(name='Drugi turnir', date=datetime.date(2025, 6, 1))
+        event.players.set([self.ana, self.bojan, self.cene, self.darja])
+        create_game(event, {self.ana: 35000, self.bojan: 35000, self.cene: 25000, self.darja: 25000})
+        self.assertEqual(
+            [(s.player.name, s.rank) for s in event_standings(event)],
+            [('Ana', 1), ('Bojan', 1), ('Cene', 3), ('Darja', 3)],
+        )
+
+
+class PublicViewsTests(StatisticsTestCase):
+    def test_event_list(self):
+        response = self.client.get(reverse('statistika:event_list'))
+        self.assertContains(response, self.event.get_absolute_url())
+        self.assertContains(response, 'Ljubljana')
+
+    def test_event_detail(self):
+        response = self.client.get(self.event.get_absolute_url())
+        self.assertEqual(response.status_code, 200)
+        for text in ('+21,1', '+9,0', '+2,4', '-32,5', '1,50', 'Eva'):
+            self.assertContains(response, text)
+
+    def test_player_detail(self):
+        url = reverse('statistika:player_detail', args=[self.event.pk, self.ana.pk])
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context['standing'].rank, 3)
+        self.assertEqual(
+            [(game.placement, game.score, game.running_total) for game in response.context['games']],
+            [(1, 17400, 17400), (3, -15000, 2400)],
+        )
+        for text in ('+17,4', '-15,0', '+2,4', 'Bojan', '31.100'):
+            self.assertContains(response, text)
+
+    def test_player_not_on_event_returns_404(self):
+        url = reverse('statistika:player_detail', args=[self.event.pk, self.outsider.pk])
+        self.assertEqual(self.client.get(url).status_code, 404)

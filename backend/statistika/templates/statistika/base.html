@@ -1,0 +1,21 @@
+{% load static %}<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Mahjong statistika{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'statistika/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <nav>
+      <a class="brand" href="{% url 'statistika:event_list' %}">Mahjong statistika</a>
+      <a href="{% url 'statistika:event_list' %}">Dogodki</a>
+      <a href="{% url 'admin:index' %}">Administracija</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

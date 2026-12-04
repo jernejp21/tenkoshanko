@@ -1,0 +1,62 @@
+{% extends "statistika/base.html" %}
+{% load statistika_format %}
+
+{% block title %}{{ event.name }} – Mahjong statistika{% endblock %}
+
+{% block content %}
+<p class="breadcrumbs"><a href="{% url 'statistika:event_list' %}">Dogodki</a> › {{ event.name }}</p>
+<h1>{{ event.name }}</h1>
+<p class="meta">
+  {{ event.date|date:"j. n. Y" }}{% if event.location %} · {{ event.location }}{% endif %}
+  · igralcev: {{ standings|length }} · iger: {{ game_count }}
+  {% if user.is_staff %} · <a href="{% url 'admin:statistika_event_change' event.pk %}">Uredi v administraciji</a>{% endif %}
+</p>
+
+<h2>Lestvica</h2>
+{% if standings %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th class="num">Mesto</th>
+        <th>Igralec</th>
+        <th class="num">Igre</th>
+        <th class="num">Rezultat</th>
+        <th class="num">Povpr. uvrstitev</th>
+        <th class="num">1.</th>
+        <th class="num">2.</th>
+        <th class="num">3.</th>
+        <th class="num">4.</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for standing in standings %}
+      <tr>
+        <td class="num">{% if standing.rank %}{{ standing.rank }}.{% else %}–{% endif %}</td>
+        <td><a href="{% url 'statistika:player_detail' event.pk standing.player.pk %}">{{ standing.player.name }}</a></td>
+        <td class="num">{{ standing.games }}</td>
+        <td class="num {{ standing.total|score_class }}">{% if standing.games %}{{ standing.total|format_score }}{% else %}–{% endif %}</td>
+        <td class="num">{{ standing.average_placement|floatformat:2|default:"–" }}</td>
+        {% for count in standing.placement_counts %}<td class="num">{{ count }}</td>{% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="empty">Na dogodek še ni prijavljen noben igralec.</p>
+{% endif %}
+
+<h2>Pravila točkovanja</h2>
+<ul class="rules">
+  <li>
+    Začetne točke: {{ rules.starting_points|format_points }}, vračilo: {{ rules.return_points|format_points }}{% if rules.oka %},
+    oka: {{ rules.oka|format_points }} (pripade 1. mestu){% endif %}.
+  </li>
+  <li>Uma: {% for value in rules.uma %}{{ value|format_score }}{% if not forloop.last %} / {% endif %}{% endfor %}.</li>
+  <li>
+    Rezultat igre = (končne točke − vračilo) / 1000 + uma{% if rules.oka %} + oka{% endif %}.
+    Izenačeni igralci si delijo boljšo uvrstitev in bonuse svojih mest razdelijo enakomerno.
+  </li>
+</ul>
+{% endblock %}

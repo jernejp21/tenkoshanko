@@ -1,0 +1,72 @@
+{% extends "statistika/base.html" %}
+{% load statistika_format %}
+
+{% block title %}{{ player.name }} – {{ event.name }} – Mahjong statistika{% endblock %}
+
+{% block content %}
+<p class="breadcrumbs">
+  <a href="{% url 'statistika:event_list' %}">Dogodki</a> ›
+  <a href="{{ event.get_absolute_url }}">{{ event.name }}</a> › {{ player.name }}
+</p>
+<h1>{{ player.name }}</h1>
+<p class="meta">{{ event.name }} · {{ event.date|date:"j. n. Y" }}</p>
+
+<dl class="summary">
+  <div>
+    <dt>Mesto</dt>
+    <dd>{% if standing.rank %}{{ standing.rank }}. od {{ ranked_count }}{% else %}–{% endif %}</dd>
+  </div>
+  <div>
+    <dt>Rezultat</dt>
+    <dd class="{{ standing.total|score_class }}">{% if standing.games %}{{ standing.total|format_score }}{% else %}–{% endif %}</dd>
+  </div>
+  <div>
+    <dt>Igre</dt>
+    <dd>{{ standing.games }}</dd>
+  </div>
+  <div>
+    <dt>Povpr. uvrstitev</dt>
+    <dd>{{ standing.average_placement|floatformat:2|default:"–" }}</dd>
+  </div>
+  <div>
+    <dt>1. / 2. / 3. / 4. mesta</dt>
+    <dd>{{ standing.placement_counts|join:" / " }}</dd>
+  </div>
+</dl>
+
+<h2>Igre</h2>
+{% if games %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th class="num">#</th>
+        <th>Datum in čas</th>
+        <th class="num">Uvrstitev</th>
+        <th class="num">Točke</th>
+        <th class="num">Rezultat</th>
+        <th class="num">Skupaj</th>
+        <th>Soigralci (uvrstitev, točke)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in games %}
+      <tr>
+        <td class="num">{{ forloop.counter }}</td>
+        <td>{{ row.game.played_at|date:"j. n. Y, H:i" }}</td>
+        <td class="num">{{ row.placement }}.</td>
+        <td class="num">{{ row.points|format_points }}</td>
+        <td class="num {{ row.score|score_class }}">{{ row.score|format_score }}</td>
+        <td class="num {{ row.running_total|score_class }}">{{ row.running_total|format_score }}</td>
+        <td class="wrap">
+          {% for opponent in row.opponents %}<a href="{% url 'statistika:player_detail' event.pk opponent.player.pk %}">{{ opponent.player.name }}</a> ({{ opponent.placement }}., {{ opponent.points|format_points }}){% if not forloop.last %}, {% endif %}{% endfor %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="empty">Igralec na tem dogodku še ni odigral nobene igre.</p>
+{% endif %}
+{% endblock %}
