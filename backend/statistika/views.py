@@ -2,15 +2,40 @@ from django.db.models import Count
 from django.shortcuts import get_object_or_404, render
 
 from .models import Event
-from .stats import event_players, event_standings, player_event_games
+from .stats import event_players, event_stats, player_event_games
 
 
 def event_list(request):
     events = Event.objects.annotate(
-        player_count=Count('players', distinct=True),
-        game_count=Count('games', distinct=True),
+        player_count=Count('players', distinct=True)
     )
     return render(request, 'statistika/event_list.html', {'events': events})
+
+def ordered_standings(event, type_str):
+    stats = event_stats(event)
+    played_sorted_stats = stats
+    played = [standing for standing in stats if standing.games]
+
+    def by_name(standing):
+        return (standing.player.name.casefold(), standing.player.pk)
+
+    if type_str == 'standings':
+        played_sorted_stats = sorted(played,
+                                     key=lambda s: (-s.total, s.average_placement, by_name(s)))
+    elif type_str == 'top_score':
+        played_sorted_stats = sorted(played, key=lambda s: -s.max_score)
+    elif type_str == 'last_place_evasion':
+        played_sorted_stats = sorted(played, key=lambda s: s.last_place_evasion)
+
+    for index, standing in enumerate(played_sorted_stats):
+        if standing.games:
+            standing.rank = index + 1
+
+    non_played = [standing for standing in stats if not standing.games]
+    sorted_non_played = sorted(non_played, key=by_name)
+
+    return played_sorted_stats + sorted_non_played
+
 
 
 def event_detail(request, event_id):
@@ -18,8 +43,9 @@ def event_detail(request, event_id):
     context = {
         'event': event,
         'rules': event.scoring_rules,
-        'standings': event_standings(event),
-        'game_count': event.games.count(),
+        'standings': ordered_standings(event, 'standings'),
+        'top_score': ordered_standings(event, 'top_score'),
+        'last_place_evasion': ordered_standings(event, 'last_place_evasion')
     }
     return render(request, 'statistika/event_detail.html', context)
 
@@ -27,7 +53,7 @@ def event_detail(request, event_id):
 def player_detail(request, event_id, player_id):
     event = get_object_or_404(Event, pk=event_id)
     player = get_object_or_404(event_players(event), pk=player_id)
-    standings = event_standings(event)
+    standings = event_stats(event)
     context = {
         'event': event,
         'player': player,

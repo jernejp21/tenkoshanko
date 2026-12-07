@@ -5,7 +5,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from statistika.models import Event, Player
-from statistika.stats import event_standings
+from statistika.stats import event_stats
 
 from .utils import create_game
 
@@ -32,7 +32,7 @@ class EventStandingsTests(StatisticsTestCase):
         self.assertEqual(
             [
                 (s.player.name, s.rank, s.games, s.total, s.placement_counts, s.average_placement)
-                for s in event_standings(self.event)
+                for s in event_stats(self.event)
             ],
             [
                 ('Bojan', 1, 2, 21100, [1, 1, 0, 0], Fraction(3, 2)),
@@ -48,7 +48,7 @@ class EventStandingsTests(StatisticsTestCase):
         event.players.set([self.ana, self.bojan, self.cene, self.darja])
         create_game(event, {self.ana: 35000, self.bojan: 35000, self.cene: 25000, self.darja: 25000})
         self.assertEqual(
-            [(s.player.name, s.rank) for s in event_standings(event)],
+            [(s.player.name, s.rank) for s in event_stats(event)],
             [('Ana', 1), ('Bojan', 1), ('Cene', 3), ('Darja', 3)],
         )
 

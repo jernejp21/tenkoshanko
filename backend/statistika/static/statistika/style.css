@@ -84,6 +84,12 @@ table {
   font-variant-numeric: tabular-nums;
 }
 
+.table-half {
+  width: 40%;
+  border-collapse: separate;
+  font-variant-numeric: tabular-nums;
+}
+
 th,
 td {
   padding: 0.45rem 0.6rem;
@@ -144,4 +150,17 @@ tbody tr:hover {
 
 .rules {
   padding-left: 1.2rem;
+}
+
+.row {
+  margin-left:10px;
+  margin-right:10px;
+  float: left;
+  width: 100%;
+}
+  
+.column {
+  float: left;
+  width: 50%;
+  padding: 5px;
 }

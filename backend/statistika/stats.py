@@ -31,6 +31,8 @@ class Standing:
     games: int = 0
     total: Fraction = Fraction(0)
     placement_counts: list[int] = field(default_factory=lambda: [0] * PLAYERS_PER_GAME)
+    max_score: int = 0
+    last_place_evasion: Fraction = Fraction(0)
 
     @property
     def average_placement(self):
@@ -82,32 +84,24 @@ def event_players(event):
     return Player.objects.filter(Q(events=event) | Q(game_results__game__event=event)).distinct()
 
 
-def event_standings(event):
-    """Return the event's standings; players without games are listed last and have no rank."""
-    standings = {player.pk: Standing(player) for player in event_players(event)}
+def event_stats(event) -> list[Standing]:
+    """Return the event's stats"""
+    stats =[Standing(player) for player in event_players(event)]
     for _game, results in scored_games(event):
         for scored_result in results:
-            standing = standings[scored_result.player.pk]
+            standing = stats[scored_result.player.pk - 1]
             standing.games += 1
             standing.total += scored_result.score
+            standing.max_score = max(scored_result.points, standing.max_score)
             standing.placement_counts[scored_result.placement - 1] += 1
 
-    def by_name(standing):
-        return (standing.player.name.casefold(), standing.player.pk)
-
-    played = sorted(
-        (standing for standing in standings.values() if standing.games),
-        key=lambda standing: (-standing.total, standing.average_placement, by_name(standing)),
-    )
-    for index, standing in enumerate(played):
-        if index and standing.total == played[index - 1].total:
-            standing.rank = played[index - 1].rank
+    for standing in stats:
+        if standing.games:
+            standing.last_place_evasion = 1- (standing.placement_counts[-1] / standing.games)
         else:
-            standing.rank = index + 1
-    not_played = sorted(
-        (standing for standing in standings.values() if not standing.games), key=by_name
-    )
-    return played + not_played
+            standing.games = 0
+
+    return stats
 
 
 def player_event_games(event, player):

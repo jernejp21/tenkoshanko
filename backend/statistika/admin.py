@@ -2,6 +2,8 @@ from urllib.parse import urlencode
 
 from django.contrib import admin
 from django.db.models import Count, Prefetch
+from django.db import models
+from django.forms import NumberInput
 from django.http import QueryDict
 from django.urls import reverse
 from django.utils.html import format_html
@@ -31,15 +33,15 @@ def requested_event_id(request):
 
 @admin.register(Player)
 class PlayerAdmin(admin.ModelAdmin):
-    list_display = ('id', 'name')
-    list_display_links = ('id', 'name')
+    list_display = ('id', 'name', "country", "ema_number")
+    list_display_links = ('id', 'name', "country", "ema_number")
     search_fields = ('name',)
 
 
 @admin.register(Event)
 class EventAdmin(admin.ModelAdmin):
     form = EventAdminForm
-    list_display = ('name', 'date', 'location', 'player_count', 'game_count')
+    list_display = ('name', 'date', 'location', 'player_count')
     search_fields = ('name', 'location')
     filter_horizontal = ('players',)
     readonly_fields = ('games_overview',)
@@ -68,17 +70,12 @@ class EventAdmin(admin.ModelAdmin):
             .get_queryset(request)
             .annotate(
                 player_count=Count('players', distinct=True),
-                game_count=Count('games', distinct=True),
             )
         )
 
     @admin.display(description='igralci', ordering='player_count')
     def player_count(self, obj):
         return obj.player_count
-
-    @admin.display(description='igre', ordering='game_count')
-    def game_count(self, obj):
-        return obj.game_count
 
     @admin.display(description='igre dogodka')
     def games_overview(self, obj):

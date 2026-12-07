@@ -9,9 +9,11 @@ from .scoring import EMA_RETURN_POINTS, EMA_STARTING_POINTS, EMA_UMA, ScoringRul
 
 class Player(models.Model):
     name = models.CharField('ime', max_length=100)
+    country = models.CharField('država', max_length=100)
+    ema_number = models.CharField('EMA številka', max_length=8, blank=True, null=True)
 
     class Meta:
-        ordering = ['name', 'pk']
+        ordering = ['id']
         verbose_name = 'igralec'
         verbose_name_plural = 'igralci'
 

@@ -4,11 +4,11 @@
 {% block title %}{{ event.name }} – Mahjong statistika{% endblock %}
 
 {% block content %}
-<p class="breadcrumbs"><a href="{% url 'statistika:event_list' %}">Dogodki</a> › {{ event.name }}</p>
+<p class="breadcrumbs"><a href="{% url 'statistika:event_list' %}">Dogodki</a> > {{ event.name }}</p>
 <h1>{{ event.name }}</h1>
 <p class="meta">
   {{ event.date|date:"j. n. Y" }}{% if event.location %} · {{ event.location }}{% endif %}
-  · igralcev: {{ standings|length }} · iger: {{ game_count }}
+  · igralcev: {{ standings|length }}
   {% if user.is_staff %} · <a href="{% url 'admin:statistika_event_change' event.pk %}">Uredi v administraciji</a>{% endif %}
 </p>
 
@@ -20,6 +20,8 @@
       <tr>
         <th class="num">Mesto</th>
         <th>Igralec</th>
+        <th>Država</th>
+        <th>EMA št.</th>
         <th class="num">Igre</th>
         <th class="num">Rezultat</th>
         <th class="num">Povpr. uvrstitev</th>
@@ -32,11 +34,13 @@
     <tbody>
       {% for standing in standings %}
       <tr>
-        <td class="num">{% if standing.rank %}{{ standing.rank }}.{% else %}–{% endif %}</td>
+        <td class="num">{% if standing.rank %}{{ standing.rank }}.{% else %}-{% endif %}</td>
         <td><a href="{% url 'statistika:player_detail' event.pk standing.player.pk %}">{{ standing.player.name }}</a></td>
+        <td>{{ standing.player.country }}</td>
+        <td>{{ standing.player.ema_number }}</td>
         <td class="num">{{ standing.games }}</td>
         <td class="num {{ standing.total|score_class }}">{% if standing.games %}{{ standing.total|format_score }}{% else %}–{% endif %}</td>
-        <td class="num">{{ standing.average_placement|floatformat:2|default:"–" }}</td>
+        <td class="num">{{ standing.average_placement|floatformat:2|default:"-" }}</td>
         {% for count in standing.placement_counts %}<td class="num">{{ count }}</td>{% endfor %}
       </tr>
       {% endfor %}
@@ -46,6 +50,60 @@
 {% else %}
 <p class="empty">Na dogodek še ni prijavljen noben igralec.</p>
 {% endif %}
+
+<div class="row">
+  <div class="column">
+    <h2>Najboljši rezultat</h2>
+    {% if standings %}
+    <table>
+      <thead>
+        <tr>
+          <th class="num">Mesto</th>
+          <th>Igralec</th>
+          <th class="num">Točke</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for score in top_score %}
+        <tr>
+          <td class="num">{% if score.rank %}{{ score.rank }}.{% else %}-{% endif %}</td>
+          <td><a href="{% url 'statistika:player_detail' event.pk score.player.pk %}">{{ score.player.name }}</a></td>
+          <td class="num">{{ score.max_score }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="empty">Na dogodek še ni prijavljen noben igralec.</p>
+    {% endif %}
+  </div>
+
+  <div class="column">
+    <h2>Izmik 4. mestu</h2>
+    {% if standings %}
+    <table>
+      <thead>
+        <tr>
+          <th class="num">Mesto</th>
+          <th>Igralec</th>
+          <th class="num"></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for standing in standings %}
+        <tr>
+          <td class="num">{% if standing.rank %}{{ standing.rank }}.{% else %}-{% endif %}</td>
+          <td><a href="{% url 'statistika:player_detail' event.pk standing.player.pk %}">{{ standing.player.name }}</a></td>
+          <td class="num">{{ standing.last_place_evasion }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="empty">Na dogodek še ni prijavljen noben igralec.</p>
+    {% endif %}
+  </div>
+</div>
 
 <h2>Pravila točkovanja</h2>
 <ul class="rules">
