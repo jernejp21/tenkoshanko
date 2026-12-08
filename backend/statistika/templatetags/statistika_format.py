@@ -8,12 +8,11 @@ register = template.Library()
 
 
 @register.filter
-def format_score(value):
-    """Show a score (in points) in thousands with one decimal and a sign, e.g. 17400 -> "+17,4"."""
+def format_score(value: Fraction):
+    """Show a score (in points) in thousands with one decimal and a sign, e.g. 17.4 -> "+17,4"."""
     if value is None or value == '':
         return ''
-    thousands = Fraction(value) / 1000
-    rounded = (Decimal(thousands.numerator) / Decimal(thousands.denominator)).quantize(
+    rounded = (Decimal(value.numerator) / Decimal(value.denominator)).quantize(
         Decimal('0.1'), rounding=ROUND_HALF_UP
     )
     if rounded == 0:

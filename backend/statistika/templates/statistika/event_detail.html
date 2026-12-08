@@ -113,7 +113,7 @@
   </li>
   <li>Uma: {% for value in rules.uma %}{{ value|format_score }}{% if not forloop.last %} / {% endif %}{% endfor %}.</li>
   <li>
-    Rezultat igre = (končne točke − vračilo − kazni) / 1000 + uma{% if rules.oka %} + oka{% endif %}.
+    Rezultat igre = (končne točke - vračilo) / 1000 - kazni + uma{% if rules.oka %} + oka{% endif %}.
     Izenačeni igralci si delijo boljšo uvrstitev in bonuse svojih mest razdelijo enakomerno.
     Kazni ne vplivajo na uvrstitev.
   </li>

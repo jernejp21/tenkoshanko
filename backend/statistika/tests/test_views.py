@@ -37,10 +37,10 @@ class EventStandingsTests(StatisticsTestCase):
                 for s in ordered_stats
             ],
             [
-                ('Bojan', 1, 2, 21100, [1, 1, 0, 0], Fraction(3, 2)),
-                ('Cene', 2, 2, 9000, [1, 0, 1, 0], 2),
-                ('Ana', 3, 2, 2400, [1, 0, 1, 0], 2),
-                ('Darja', 4, 2, -32500, [0, 0, 1, 1], Fraction(7, 2)),
+                ('Bojan', 1, 2, Fraction(21100, 1000), [1, 1, 0, 0], Fraction(3, 2)),
+                ('Cene', 2, 2, Fraction(9.0), [1, 0, 1, 0], 2),
+                ('Ana', 3, 2, Fraction(2400, 1000), [1, 0, 1, 0], 2),
+                ('Darja', 4, 2, Fraction(-32500, 1000), [0, 0, 1, 1], Fraction(7, 2)),
                 ('Eva', None, 0, 0, [0, 0, 0, 0], None),
             ],
         )
@@ -75,7 +75,7 @@ class PublicViewsTests(StatisticsTestCase):
         self.assertEqual(response.context['standing'].rank, None)
         self.assertEqual(
             [(game.placement, game.score, game.running_total) for game in response.context['games']],
-            [(1, 17400, 17400), (3, -15000, 2400)],
+            [(1, Fraction(17400, 1000), Fraction(17400, 1000)), (3, Fraction(-15.0), Fraction(2400, 1000))],
         )
         for text in ('+ 17,4', '▲ 15,0', '+ 2,4', 'Bojan'):
             self.assertContains(response, text)
@@ -90,17 +90,17 @@ class PublicViewsTests(StatisticsTestCase):
         create_game(
             event,
             {self.ana: 32400, self.bojan: 31100, self.cene: 29000, self.darja: 27500},
-            penalties={self.ana: 20000},
+            penalties={self.ana: 20},
         )
 
         response = self.client.get(event.get_absolute_url())
         self.assertEqual(
             [(s.player.name, s.total, s.placement_counts) for s in response.context['standings']],
             [
-                ('Bojan', 6100, [0, 1, 0, 0]),
-                ('Ana', -2600, [1, 0, 0, 0]),
-                ('Cene', -6000, [0, 0, 1, 0]),
-                ('Darja', -17500, [0, 0, 0, 1]),
+                ('Bojan', Fraction(6100, 1000), [0, 1, 0, 0]),
+                ('Ana', Fraction(-2600, 1000), [1, 0, 0, 0]),
+                ('Cene', Fraction(-6.0), [0, 0, 1, 0]),
+                ('Darja', Fraction(-17500, 1000), [0, 0, 0, 1]),
             ],
         )
 
@@ -108,6 +108,6 @@ class PublicViewsTests(StatisticsTestCase):
         response = self.client.get(url)
         self.assertEqual(
             [(game.placement, game.penalty, game.score) for game in response.context['games']],
-            [(1, 20000, -2600)],
+            [(1, 20, Fraction(-2600, 1000))],
         )
-        self.assertContains(response, '20.000')
+        self.assertContains(response, '20')

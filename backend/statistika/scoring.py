@@ -10,7 +10,7 @@ PLAYERS_PER_GAME = 4
 
 EMA_STARTING_POINTS = 30000
 EMA_RETURN_POINTS = 30000
-EMA_UMA = (15000, 5000, -5000, -15000)
+EMA_UMA = (15, 5, -5, -15)
 
 
 @dataclass(frozen=True)
@@ -25,7 +25,7 @@ class ScoringRules:
 
     @property
     def oka(self):
-        return PLAYERS_PER_GAME * (self.return_points - self.starting_points)
+        return PLAYERS_PER_GAME * (self.return_points - self.starting_points) // 1000
 
     @property
     def place_bonuses(self):
@@ -36,7 +36,7 @@ class ScoringRules:
         return PLAYERS_PER_GAME * self.starting_points
 
 
-def calculate_game(points, rules=ScoringRules(), penalties=None):
+def calculate_game(points: list[int], rules: ScoringRules = ScoringRules(), penalties: list[int] | None = None):
     """Return ``(placement, score)`` for the final points of each player, in input order.
 
     Tied players share the better placement and split the bonuses (uma and oka) of the
@@ -54,5 +54,5 @@ def calculate_game(points, rules=ScoringRules(), penalties=None):
         higher = sum(other > own for other in points)
         tied = sum(other == own for other in points)
         bonus = Fraction(sum(bonuses[higher:higher + tied]), tied)
-        results.append((higher + 1, own - rules.return_points + bonus - penalty))
+        results.append((higher + 1, Fraction(own - rules.return_points, 1000) + bonus - penalty))
     return results

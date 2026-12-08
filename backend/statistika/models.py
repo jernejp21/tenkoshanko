@@ -90,7 +90,7 @@ class Game(models.Model):
     deposit = models.PositiveIntegerField(
         'polog',
         default=0,
-        help_text='Ostanek točk ob koncu igre, ki ni vštet v končne točke igralcev.',
+        help_text='Ostanek točk ob koncu igre, ki ni vštet v končne točke igralcev. Riči palčke.',
     )
 
     class Meta:
@@ -113,11 +113,11 @@ class GameResult(models.Model):
         Player, on_delete=models.PROTECT, related_name='game_results', verbose_name='igralec'
     )
     points = models.IntegerField('končne točke',
-                                 help_text='Končne točke igralca v igri. Vpiši kot 300000, 45000 itd.')
+                                 help_text='Končne točke igralca v igri. Vpiši kot 25000, 45700 itd.')
     penalty = models.PositiveIntegerField(
         'kazni',
         default=0,
-        help_text='Točke, ki se odštejejo od končnega rezultata igralca. Ne vplivajo na uvrstitev.',
+        help_text='Točke, ki se odštejejo od končnega rezultata igralca. Ne vplivajo na uvrstitev. Vpiši kot 1, 10, 20.',
     )
 
     class Meta:
