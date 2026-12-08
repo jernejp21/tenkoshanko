@@ -28,7 +28,9 @@ def ordered_standings(event, type_str):
         played_sorted_stats = sorted(played, key=lambda s: s.last_place_evasion)
 
     for index, standing in enumerate(played_sorted_stats):
-        if standing.games:
+        if index and standing.total == played_sorted_stats[index - 1].total:
+            standing.rank = played_sorted_stats[index - 1].rank
+        else:
             standing.rank = index + 1
 
     non_played = [standing for standing in stats if not standing.games]

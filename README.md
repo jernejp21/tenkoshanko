@@ -3,7 +3,7 @@
 Django aplikacija za vodenje statistike odigranih iger riichi mahjonga na dogodkih (turnirjih).
 
 - **Administracija** (`/admin/`, prijava potrebna): igralci, dogodki in igre.
-  - Igralec ima ID (samodejno) in ime. Igralci so skupni in lahko nastopajo na več dogodkih.
+  - Igralec ima ID (samodejno), ime, državo in EMA št.(poljubno). Igralci so skupni in lahko nastopajo na več dogodkih.
   - Dogodek ima ime, datum, kraj, prijavljene igralce, pravila točkovanja in poljubno število iger.
   - Igra ima datum in čas ter natanko 4 različne igralce dogodka z njihovimi končnimi točkami.
 - **Javne strani** (brez prijave):
@@ -11,21 +11,21 @@ Django aplikacija za vodenje statistike odigranih iger riichi mahjonga na dogodk
   | URL | Vsebina |
   |---|---|
   | `/` | seznam dogodkov |
-  | `/dogodek/<id>/` | lestvica dogodka: skupni rezultat, število iger, povprečna uvrstitev, število 1./2./3./4. mest |
+  | `/dogodek/<id>/` | lestvica dogodka: skupni rezultat, število iger, povprečna uvrstitev, število 1./2./3./4. mest, najboljši rezultat, izmik 4. mestu |
   | `/dogodek/<id>/igralec/<id>/` | igralec na dogodku: povzetek in vse njegove igre (uvrstitev, točke, rezultat, sprotni seštevek, soigralci) |
 
-Statistika se vodi ločeno za vsak dogodek.
+Statistika se vodi ločeno za vsak dogodek posebej.
 
 ## Točkovanje
 
 Vnesejo se le končne točke. Uvrstitev in rezultat se vedno izračunata samodejno iz točk in pravil
 dogodka (ne shranjujeta se), zato sprememba pravil takoj velja za vse igre dogodka.
 
-- Rezultat = (končne točke − vračilo) / 1000 + uma (+ oka za 1. mesto), prikazan v tisočih z eno decimalko.
-- Privzeta so pravila **EMA**: začetne točke 30.000, vračilo 30.000 (brez oke), uma +15 / +5 / −5 / −15.
-  Vsa pravila so nastavljiva za vsak dogodek (npr. 25.000 / 30.000 z oko 20.000 za 1. mesto).
+- Rezultat = (končne točke − vračilo) / 1000 + uma (+ oka za 1. mesto).
+- Privzeta so pravila **EMA**: začetne točke 30000, vračilo 30000 (brez oke), uma +15 / +5 / −5 / −15.
+  Vsa pravila so nastavljiva za vsak dogodek (npr. 25000 / 30000 z oko 20000 za 1. mesto).
 - **Izenačenje:** izenačeni igralci si delijo boljšo uvrstitev in enakomerno razdelijo umo (in oko) mest, ki jih
-  zasedajo. Primer: 35.000 / 35.000 / 25.000 / 25.000 → uvrstitve 1, 1, 3, 3 in rezultati +15,0 / +15,0 / −15,0 / −15,0.
+  zasedajo. Primer: 35000 / 35000 / 25000 / 25000 → uvrstitve 1, 1, 3, 3 in rezultati +15,0 / +15,0 / −15,0 / −15,0.
 - **Preverjanje vsote točk:** vsota končnih točk v igri mora biti 4 × začetne točke. Preverjanje je privzeto
   vklopljeno in ga je mogoče za dogodek izklopiti.
 - Lestvica je razvrščena po skupnem rezultatu, nato po povprečni uvrstitvi. Igralci brez odigranih iger so na dnu.
@@ -36,6 +36,7 @@ dogodka (ne shranjujeta se), zato sprememba pravil takoj velja za vse igre dogod
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 cd backend
+..\.venv\Scripts\python.exe manage.py makemigrations
 ..\.venv\Scripts\python.exe manage.py migrate
 ..\.venv\Scripts\python.exe manage.py createsuperuser
 ..\.venv\Scripts\python.exe manage.py runserver

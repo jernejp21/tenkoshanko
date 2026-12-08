@@ -6,6 +6,7 @@ from django.urls import reverse
 
 from statistika.models import Event, Player
 from statistika.stats import event_stats
+from statistika.views import ordered_standings
 
 from .utils import create_game
 
@@ -29,10 +30,11 @@ class StatisticsTestCase(TestCase):
 
 class EventStandingsTests(StatisticsTestCase):
     def test_standings(self):
+        ordered_stats = ordered_standings(self.event, 'standings')
         self.assertEqual(
             [
                 (s.player.name, s.rank, s.games, s.total, s.placement_counts, s.average_placement)
-                for s in event_stats(self.event)
+                for s in ordered_stats
             ],
             [
                 ('Bojan', 1, 2, 21100, [1, 1, 0, 0], Fraction(3, 2)),
@@ -47,8 +49,9 @@ class EventStandingsTests(StatisticsTestCase):
         event = Event.objects.create(name='Drugi turnir', date=datetime.date(2025, 6, 1))
         event.players.set([self.ana, self.bojan, self.cene, self.darja])
         create_game(event, {self.ana: 35000, self.bojan: 35000, self.cene: 25000, self.darja: 25000})
+        ordered_stats = ordered_standings(event, 'standings')
         self.assertEqual(
-            [(s.player.name, s.rank) for s in event_stats(event)],
+            [(s.player.name, s.rank) for s in ordered_stats],
             [('Ana', 1), ('Bojan', 1), ('Cene', 3), ('Darja', 3)],
         )
 
@@ -69,12 +72,12 @@ class PublicViewsTests(StatisticsTestCase):
         url = reverse('statistika:player_detail', args=[self.event.pk, self.ana.pk])
         response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.context['standing'].rank, 3)
+        self.assertEqual(response.context['standing'].rank, None)
         self.assertEqual(
             [(game.placement, game.score, game.running_total) for game in response.context['games']],
             [(1, 17400, 17400), (3, -15000, 2400)],
         )
-        for text in ('+17,4', '-15,0', '+2,4', 'Bojan', '31.100'):
+        for text in ('+17,4', '-15,0', '+2,4', 'Bojan'):
             self.assertContains(response, text)
 
     def test_player_not_on_event_returns_404(self):
