@@ -18,8 +18,14 @@ def format_score(value):
     )
     if rounded == 0:
         rounded = abs(rounded)
-    formatted = number_format(rounded, decimal_pos=1, force_grouping=True)
-    return f'+{formatted}' if rounded > 0 else formatted
+        
+    if rounded >= 0:
+        formatted = number_format(rounded, decimal_pos=1, force_grouping=True)
+        formatted = f'+{formatted}'
+    elif rounded < 0:
+        formatted = number_format(-rounded, decimal_pos=1, force_grouping=True)
+        formatted = f'▲{formatted}'
+    return formatted
 
 
 @register.filter
@@ -36,6 +42,6 @@ def score_class(value):
     formatted = format_score(value)
     if formatted.startswith('+'):
         return 'pos'
-    if formatted.startswith('-'):
+    if formatted.startswith('▲'):
         return 'neg'
     return ''
