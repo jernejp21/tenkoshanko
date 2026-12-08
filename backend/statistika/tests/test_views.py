@@ -65,7 +65,7 @@ class PublicViewsTests(StatisticsTestCase):
     def test_event_detail(self):
         response = self.client.get(self.event.get_absolute_url())
         self.assertEqual(response.status_code, 200)
-        for text in ('+21,1', '+9,0', '+2,4', '-32,5', '1,50', 'Eva'):
+        for text in ('+ 21,1', '+ 9,0', '+ 2,4', '▲ 32,5', '1,50', 'Eva'):
             self.assertContains(response, text)
 
     def test_player_detail(self):
@@ -77,7 +77,7 @@ class PublicViewsTests(StatisticsTestCase):
             [(game.placement, game.score, game.running_total) for game in response.context['games']],
             [(1, 17400, 17400), (3, -15000, 2400)],
         )
-        for text in ('+17,4', '-15,0', '+2,4', 'Bojan'):
+        for text in ('+ 17,4', '▲ 15,0', '+ 2,4', 'Bojan'):
             self.assertContains(response, text)
 
     def test_player_not_on_event_returns_404(self):

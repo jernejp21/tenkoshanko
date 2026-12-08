@@ -48,14 +48,14 @@ class CalculateGameTests(SimpleTestCase):
 class FormatScoreTests(SimpleTestCase):
     def test_format_score(self):
         cases = [
-            (17400, '+17,4'),
-            (-17500, '-17,5'),
-            (17450, '+17,5'),
-            (-17450, '-17,5'),
-            (Fraction(50000, 3), '+16,7'),
-            (-40, '0,0'),
-            (0, '0,0'),
-            (1234500, '+1.234,5'),
+            (17400, '+ 17,4'),
+            (-17500, '▲ 17,5'),
+            (17450, '+ 17,5'),
+            (-17450, '▲ 17,5'),
+            (Fraction(50000, 3), '+ 16,7'),
+            (-40, '+ 0,0'),
+            (0, '+ 0,0'),
+            (1234500, '+ 1.234,5'),
         ]
         for value, expected in cases:
             with self.subTest(value=value):

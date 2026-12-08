@@ -21,10 +21,10 @@ def format_score(value):
         
     if rounded >= 0:
         formatted = number_format(rounded, decimal_pos=1, force_grouping=True)
-        formatted = f'+{formatted}'
+        formatted = f'+ {formatted}'
     elif rounded < 0:
         formatted = number_format(-rounded, decimal_pos=1, force_grouping=True)
-        formatted = f'▲{formatted}'
+        formatted = f'▲ {formatted}'
     return formatted
 
 

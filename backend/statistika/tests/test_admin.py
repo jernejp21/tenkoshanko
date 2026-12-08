@@ -69,7 +69,7 @@ class GameAdminTests(AdminTestCase):
             [('Ana', 32400), ('Bojan', 31100), ('Cene', 29000), ('Darja', 27500)],
         )
         response = self.client.get(reverse('admin:statistika_game_change', args=[game.pk]))
-        for score in ('+17,4', '+6,1', '-6,0', '-17,5'):
+        for score in ('+ 17,4', '+ 6,1', '▲ 6,0', '▲ 17,5'):
             self.assertContains(response, score)
 
     def test_player_not_registered_on_event_is_rejected(self):
