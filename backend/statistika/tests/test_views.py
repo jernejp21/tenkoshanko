@@ -83,3 +83,31 @@ class PublicViewsTests(StatisticsTestCase):
     def test_player_not_on_event_returns_404(self):
         url = reverse('statistika:player_detail', args=[self.event.pk, self.outsider.pk])
         self.assertEqual(self.client.get(url).status_code, 404)
+
+    def test_penalty_is_subtracted_from_result_but_keeps_placement(self):
+        event = Event.objects.create(name='Turnir s kaznijo', date=datetime.date(2025, 6, 1))
+        event.players.set([self.ana, self.bojan, self.cene, self.darja])
+        create_game(
+            event,
+            {self.ana: 32400, self.bojan: 31100, self.cene: 29000, self.darja: 27500},
+            penalties={self.ana: 20000},
+        )
+
+        response = self.client.get(event.get_absolute_url())
+        self.assertEqual(
+            [(s.player.name, s.total, s.placement_counts) for s in response.context['standings']],
+            [
+                ('Bojan', 6100, [0, 1, 0, 0]),
+                ('Ana', -2600, [1, 0, 0, 0]),
+                ('Cene', -6000, [0, 0, 1, 0]),
+                ('Darja', -17500, [0, 0, 0, 1]),
+            ],
+        )
+
+        url = reverse('statistika:player_detail', args=[event.pk, self.ana.pk])
+        response = self.client.get(url)
+        self.assertEqual(
+            [(game.placement, game.penalty, game.score) for game in response.context['games']],
+            [(1, 20000, -2600)],
+        )
+        self.assertContains(response, '20.000')

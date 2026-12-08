@@ -38,6 +38,12 @@ class CalculateGameTests(SimpleTestCase):
     def test_all_players_tied(self):
         self.assertEqual(calculate_game([30000] * 4), [(1, 0)] * 4)
 
+    def test_penalty_is_subtracted_from_score_but_keeps_placement(self):
+        self.assertEqual(
+            calculate_game([32400, 31100, 29000, 27500], penalties=[20000, 0, 0, 0]),
+            [(1, -2600), (2, 6100), (3, -6000), (4, -17500)],
+        )
+
 
 class FormatScoreTests(SimpleTestCase):
     def test_format_score(self):

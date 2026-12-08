@@ -46,7 +46,7 @@ class Event(models.Model):
     check_points_sum = models.BooleanField(
         'preverjaj vsoto točk',
         default=True,
-        help_text='Vsota končnih točk v vsaki igri mora biti enaka 4 × začetne točke.',
+        help_text='Vsota končnih točk in pologa v vsaki igri mora biti enaka 4 × začetne točke.',
     )
 
     class Meta:
@@ -87,6 +87,11 @@ class Game(models.Model):
         Event, on_delete=models.CASCADE, related_name='games', verbose_name='dogodek'
     )
     played_at = models.DateTimeField('datum in čas', default=timezone.now)
+    deposit = models.PositiveIntegerField(
+        'polog',
+        default=0,
+        help_text='Ostanek točk ob koncu igre, ki ni vštet v končne točke igralcev.',
+    )
 
     class Meta:
         ordering = ['played_at', 'pk']
@@ -107,7 +112,13 @@ class GameResult(models.Model):
     player = models.ForeignKey(
         Player, on_delete=models.PROTECT, related_name='game_results', verbose_name='igralec'
     )
-    points = models.IntegerField('končne točke')
+    points = models.IntegerField('končne točke',
+                                 help_text='Končne točke igralca v igri. Vpiši kot 300000, 45000 itd.')
+    penalty = models.PositiveIntegerField(
+        'kazni',
+        default=0,
+        help_text='Točke, ki se odštejejo od končnega rezultata igralca. Ne vplivajo na uvrstitev.',
+    )
 
     class Meta:
         ordering = ['-points', 'pk']

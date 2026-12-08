@@ -38,19 +38,21 @@ class AdminTestCase(TestCase):
 class GameAdminTests(AdminTestCase):
     add_url = reverse('admin:statistika_game_add')
 
-    def game_data(self, players, points=EMA_GAME):
+    def game_data(self, players, points=EMA_GAME, penalties=(0,) * 4, deposit=0):
         data = {
             'event': self.event.pk,
             'played_at_0': '2025-05-03',
             'played_at_1': '14:30:00',
+            'deposit': deposit,
             'results-TOTAL_FORMS': len(players),
             'results-INITIAL_FORMS': 0,
             'results-MIN_NUM_FORMS': 4,
             'results-MAX_NUM_FORMS': 4,
         }
-        for index, (player, player_points) in enumerate(zip(players, points)):
+        for index, (player, player_points, penalty) in enumerate(zip(players, points, penalties)):
             data[f'results-{index}-player'] = player.pk if player else ''
             data[f'results-{index}-points'] = player_points
+            data[f'results-{index}-penalty'] = penalty
         return data
 
     def assert_rejected(self, response, message):
@@ -83,7 +85,29 @@ class GameAdminTests(AdminTestCase):
     def test_wrong_points_sum_is_rejected(self):
         data = self.game_data(self.players[:4], points=(32400, 31100, 29000, 27400))
         response = self.client.post(self.add_url, data)
-        self.assert_rejected(response, 'Vsota končnih točk je 119.900, morala pa bi biti 120.000')
+        self.assert_rejected(
+            response,
+            'Vsota končnih točk (119.900) in pologa (0) je 119.900, morala pa bi biti 120.000',
+        )
+
+    def test_deposit_counts_towards_points_sum(self):
+        response = self.client.post(self.add_url, self.game_data(self.players[:4], deposit=1000))
+        self.assert_rejected(
+            response,
+            'Vsota končnih točk (120.000) in pologa (1.000) je 121.000, morala pa bi biti 120.000',
+        )
+
+        data = self.game_data(self.players[:4], points=(32400, 31100, 29000, 26500), deposit=1000)
+        self.assert_saved(self.client.post(self.add_url, data))
+        self.assertEqual(Game.objects.get().deposit, 1000)
+
+    def test_penalties_are_saved(self):
+        data = self.game_data(self.players[:4], penalties=(20000, 0, 0, 0))
+        self.assert_saved(self.client.post(self.add_url, data))
+        self.assertEqual(
+            sorted(Game.objects.get().results.values_list('player__name', 'penalty')),
+            [('Ana', 20000), ('Bojan', 0), ('Cene', 0), ('Darja', 0)],
+        )
 
     def test_points_sum_check_can_be_disabled(self):
         Event.objects.filter(pk=self.event.pk).update(check_points_sum=False)

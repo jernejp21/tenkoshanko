@@ -58,7 +58,7 @@ class EventAdmin(admin.ModelAdmin):
                 ),
                 'description': 'Privzete vrednosti ustrezajo pravilom EMA. Uvrstitev in rezultat '
                 'se izračunata samodejno iz končnih točk; izenačeni igralci si bonuse (umo in oko) '
-                'svojih mest razdelijo.',
+                'svojih mest razdelijo, kazni pa se odštejejo od rezultata.',
             },
         ),
         ('Igre', {'fields': ('games_overview',)}),
@@ -98,7 +98,7 @@ class EventAdmin(admin.ModelAdmin):
 class GameResultInline(admin.TabularInline):
     model = GameResult
     formset = GameResultFormSet
-    fields = ('player', 'points', 'placement', 'score')
+    fields = ('player', 'points', 'penalty', 'placement', 'score')
     readonly_fields = ('placement', 'score')
     min_num = PLAYERS_PER_GAME
     max_num = PLAYERS_PER_GAME
@@ -147,8 +147,8 @@ class GameResultInline(admin.TabularInline):
 @admin.register(Game)
 class GameAdmin(admin.ModelAdmin):
     inlines = (GameResultInline,)
-    fields = ('event', 'played_at')
-    list_display = ('id', 'played_at', 'event', 'results_summary')
+    fields = ('event', 'played_at', 'deposit')
+    list_display = ('id', 'played_at', 'event', 'results_summary', 'deposit')
     list_display_links = ('id', 'played_at')
     list_filter = ('event',)
     list_select_related = ('event',)

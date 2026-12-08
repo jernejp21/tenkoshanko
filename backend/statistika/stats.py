@@ -23,6 +23,10 @@ class ScoredResult:
     def points(self):
         return self.result.points
 
+    @property
+    def penalty(self):
+        return self.result.penalty
+
 
 @dataclass
 class Standing:
@@ -49,6 +53,7 @@ class PlayerGame:
     game: object
     placement: int
     points: int
+    penalty: int
     score: Fraction
     running_total: Fraction
     opponents: list[ScoredResult]
@@ -59,7 +64,11 @@ def score_game(game, rules):
     results = list(game.results.all())
     if len(results) != PLAYERS_PER_GAME:
         return []
-    calculated = calculate_game([result.points for result in results], rules)
+    calculated = calculate_game(
+        [result.points for result in results],
+        rules,
+        penalties=[result.penalty for result in results],
+    )
     scored = [
         ScoredResult(result, placement, score)
         for result, (placement, score) in zip(results, calculated)
@@ -116,6 +125,7 @@ def player_event_games(event, player):
                 game=game,
                 placement=own.placement,
                 points=own.points,
+                penalty=own.penalty,
                 score=own.score,
                 running_total=running_total,
                 opponents=[result for result in results if result is not own],

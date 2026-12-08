@@ -44,6 +44,7 @@
         <th>Datum in čas</th>
         <th class="num">Uvrstitev</th>
         <th class="num">Točke</th>
+        <th class="num">Kazni</th>
         <th class="num">Rezultat</th>
         <th class="num">Skupaj</th>
         <th>Soigralci (uvrstitev točke)</th>
@@ -56,6 +57,7 @@
         <td>{{ row.game.played_at|date:"j. n. Y, H:i" }}</td>
         <td class="num">{{ row.placement }}.</td>
         <td class="num">{{ row.points|format_points }}</td>
+        <td class="num">{% if row.penalty %}{{ row.penalty|format_points }}{% else %}–{% endif %}</td>
         <td class="num {{ row.score|score_class }}">{{ row.score|format_score }}</td>
         <td class="num {{ row.running_total|score_class }}">{{ row.running_total|format_score }}</td>
         <td class="wrap">

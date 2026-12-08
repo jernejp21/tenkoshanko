@@ -73,10 +73,13 @@ class GameResultFormSet(BaseInlineFormSet):
                     f'Ti igralci niso prijavljeni na dogodek »{event}«: {", ".join(outsiders)}.'
                 )
             rules = event.scoring_rules
-            total = sum(row['points'] for row in rows)
+            points_total = sum(row['points'] for row in rows)
+            deposit = self.instance.deposit or 0
+            total = points_total + deposit
             if event.check_points_sum and total != rules.expected_points_sum:
                 errors.append(
-                    f'Vsota končnih točk je {format_points(total)}, morala pa bi biti '
+                    f'Vsota končnih točk ({format_points(points_total)}) in pologa '
+                    f'({format_points(deposit)}) je {format_points(total)}, morala pa bi biti '
                     f'{format_points(rules.expected_points_sum)} '
                     f'(4 × {format_points(rules.starting_points)} začetnih točk). '
                     'Preverjanje vsote lahko izklopite v nastavitvah dogodka.'
