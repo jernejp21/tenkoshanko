@@ -40,7 +40,7 @@ cd backend
 ..\.venv\Scripts\python.exe manage.py makemigrations
 ..\.venv\Scripts\python.exe manage.py migrate
 ..\.venv\Scripts\python.exe manage.py createsuperuser
-..\.venv\Scripts\python.exe manage.py runserver
+..\.venv\Scripts\python.exe manage.py runserver --settings=tenkoshanko.settings_devel
 ```
 
 Javne strani so na <http://127.0.0.1:8000/>, administracija pa na <http://127.0.0.1:8000/admin/>.

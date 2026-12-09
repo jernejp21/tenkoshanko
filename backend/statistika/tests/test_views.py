@@ -72,7 +72,7 @@ class PublicViewsTests(StatisticsTestCase):
         url = reverse('statistika:player_detail', args=[self.event.pk, self.ana.pk])
         response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.context['standing'].rank, None)
+        self.assertEqual(response.context['standing'].rank, 3)
         self.assertEqual(
             [(game.placement, game.score, game.running_total) for game in response.context['games']],
             [(1, Fraction(17400, 1000), Fraction(17400, 1000)), (3, Fraction(-15.0), Fraction(2400, 1000))],
