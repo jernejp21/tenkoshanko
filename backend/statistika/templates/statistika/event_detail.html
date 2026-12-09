@@ -21,9 +21,9 @@
         <th class="num">Mesto</th>
         <th>Igralec</th>
         <th>Država</th>
+        <th>Rezultat</th>
         <th>EMA št.</th>
         <th class="num">Igre</th>
-        <th class="num">Rezultat</th>
         <th class="num">Povpr. uvrstitev</th>
         <th class="num">1.</th>
         <th class="num">2.</th>
@@ -37,9 +37,9 @@
         <td class="num">{% if standing.rank %}{{ standing.rank }}.{% else %}-{% endif %}</td>
         <td><a href="{% url 'statistika:player_detail' event.pk standing.player.pk %}">{{ standing.player.name }}</a></td>
         <td>{{ standing.player.country }}</td>
+        <td class="{{ standing.total|score_class }}">{% if standing.games %}{{ standing.total|format_score }}{% else %}–{% endif %}</td>
         <td>{{ standing.player.ema_number }}</td>
         <td class="num">{{ standing.games }}</td>
-        <td class="num {{ standing.total|score_class }}">{% if standing.games %}{{ standing.total|format_score }}{% else %}–{% endif %}</td>
         <td class="num">{{ standing.average_placement|floatformat:2|default:"-" }}</td>
         {% for count in standing.placement_counts %}<td class="num">{{ count }}</td>{% endfor %}
       </tr>
@@ -60,7 +60,7 @@
         <tr>
           <th class="num">Mesto</th>
           <th>Igralec</th>
-          <th class="num">Točke</th>
+          <th>Točke</th>
         </tr>
       </thead>
       <tbody>
@@ -68,7 +68,7 @@
         <tr>
           <td class="num">{% if score.rank %}{{ score.rank }}.{% else %}-{% endif %}</td>
           <td><a href="{% url 'statistika:player_detail' event.pk score.player.pk %}">{{ score.player.name }}</a></td>
-          <td class="num">{{ score.max_score }}</td>
+          <td>{{ score.max_score }}</td>
         </tr>
         {% endfor %}
       </tbody>
@@ -86,7 +86,7 @@
         <tr>
           <th class="num">Mesto</th>
           <th>Igralec</th>
-          <th class="num"></th>
+          <th></th>
         </tr>
       </thead>
       <tbody>
@@ -94,7 +94,7 @@
         <tr>
           <td class="num">{% if standing.rank %}{{ standing.rank }}.{% else %}-{% endif %}</td>
           <td><a href="{% url 'statistika:player_detail' event.pk standing.player.pk %}">{{ standing.player.name }}</a></td>
-          <td class="num">{{ standing.last_place_evasion|floatformat:3|default:"-" }}</td>
+          <td>{{ standing.last_place_evasion|floatformat:3|default:"-" }}</td>
         </tr>
         {% endfor %}
       </tbody>
