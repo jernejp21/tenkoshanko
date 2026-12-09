@@ -1,0 +1,62 @@
+{
+  "site": {
+    "name": "Mahjong statistika",
+    "events": "Dogodki",
+    "admin": "Administracija",
+    "language": "Jezik"
+  },
+  "format": {
+    "date": "Y-m-d",
+    "datetime": "Y-m-d, H:i",
+    "ordinal": "{number}."
+  },
+  "common": {
+    "rank": "Mesto",
+    "score": "Rezultat",
+    "points": "Točke",
+    "games": "Igre",
+    "average_placement": "Povpr. uvrstitev"
+  },
+  "event_list": {
+    "event": "Dogodek",
+    "date": "Datum",
+    "location": "Kraj",
+    "players": "Igralci",
+    "empty": "Ni še nobenega dogodka."
+  },
+  "event_detail": {
+    "player_count": "igralcev: {count}",
+    "edit_in_admin": "Uredi v administraciji",
+    "standings": "Lestvica",
+    "player": "Igralec",
+    "country": "Država",
+    "ema_number": "EMA št.",
+    "place_1": "1.",
+    "place_2": "2.",
+    "place_3": "3.",
+    "place_4": "4.",
+    "no_players": "Na dogodek še ni prijavljen noben igralec.",
+    "top_score": "Najboljši rezultat",
+    "last_place_evasion": "Izmik 4. mestu",
+    "rules": {
+      "title": "Pravila točkovanja",
+      "points": "Začetne točke: {starting_points}, vračilo: {return_points}.",
+      "points_with_oka": "Začetne točke: {starting_points}, vračilo: {return_points}, oka: {oka} (pripade 1. mestu).",
+      "uma": "Uma:",
+      "formula": "Rezultat igre = (končne točke - vračilo) / 1000 - kazni + uma.",
+      "formula_with_oka": "Rezultat igre = (končne točke - vračilo) / 1000 - kazni + uma + oka.",
+      "ties": "Izenačeni igralci si delijo boljšo uvrstitev in bonuse svojih mest razdelijo enakomerno.",
+      "penalties": "Kazni ne vplivajo na uvrstitev."
+    }
+  },
+  "player_detail": {
+    "rank_of": "{rank} od {count}",
+    "placement_counts": "1. / 2. / 3. / 4. mesto",
+    "date_time": "Datum in čas",
+    "placement": "Uvrstitev",
+    "penalties": "Kazni",
+    "running_total": "Skupaj",
+    "opponents": "Soigralci (uvrstitev točke)",
+    "no_games": "Igralec na tem dogodku še ni odigral nobene igre."
+  }
+}

@@ -1,18 +1,28 @@
-{% load static %}<!DOCTYPE html>
-<html lang="sl">
+{% load static i18n statistika_i18n %}{% get_current_language as LANGUAGE_CODE %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Mahjong statistika{% endblock %}</title>
+  <title>{% block title %}{% t "site.name" %}{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'statistika/style.css' %}">
   <link rel="icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon">
 </head>
 <body>
   <header class="site-header">
     <nav>
-      <a class="brand" href="{% url 'statistika:event_list' %}">Mahjong statistika</a>
-      <a href="{% url 'statistika:event_list' %}">Dogodki</a>
-      <a href="{% url 'admin:index' %}">Administracija</a>
+      <a class="brand" href="{% url 'statistika:event_list' %}">{% t "site.name" %}</a>
+      <a href="{% url 'statistika:event_list' %}">{% t "site.events" %}</a>
+      <a href="{% url 'admin:index' %}">{% t "site.admin" %}</a>
+      {% language_links as languages %}
+      <span class="languages" role="group" aria-label="{% t 'site.language' %}">
+        {% for language in languages %}
+        {% if language.current %}
+        <span class="current" lang="{{ language.code }}" title="{{ language.name }}">{{ language.code|upper }}</span>
+        {% else %}
+        <a href="{{ language.url }}" lang="{{ language.code }}" hreflang="{{ language.code }}" title="{{ language.name }}">{{ language.code|upper }}</a>
+        {% endif %}
+        {% endfor %}
+      </span>
     </nav>
   </header>
   <main>

@@ -32,8 +32,9 @@ a {
   margin: 0 auto;
   padding: 0.75rem 1rem;
   display: flex;
-  gap: 1.5rem;
-  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  align-items: baseline;
 }
 
 .site-header a {
@@ -45,6 +46,34 @@ a {
   margin-right: auto;
   font-size: 1.1rem;
   font-weight: 700;
+}
+
+.site-header .languages {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.site-header .languages a {
+  opacity: 0.7;
+}
+
+.site-header .languages a:hover,
+.site-header .languages a:focus {
+  opacity: 1;
+}
+
+.site-header .languages .current {
+  color: #fff;
+  border-bottom: 2px solid #fff;
+}
+
+@media (max-width: 30rem) {
+  /* Links and languages go to their own row below the site name. */
+  .site-header .brand {
+    flex-basis: 100%;
+  }
 }
 
 main {

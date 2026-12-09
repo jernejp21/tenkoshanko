@@ -1,61 +1,63 @@
 {% extends "statistika/base.html" %}
-{% load statistika_format %}
+{% load statistika_format statistika_i18n %}
 
-{% block title %}{{ player.name }} – {{ event.name }} – Mahjong statistika{% endblock %}
+{% block title %}{{ player.name }} – {{ event.name }} – {% t "site.name" %}{% endblock %}
 
 {% block content %}
+{% t "format.date" as date_format %}
+{% t "format.datetime" as datetime_format %}
 <p class="breadcrumbs">
-  <a href="{% url 'statistika:event_list' %}">Dogodki</a> ›
+  <a href="{% url 'statistika:event_list' %}">{% t "site.events" %}</a> ›
   <a href="{{ event.get_absolute_url }}">{{ event.name }}</a> › {{ player.name }}
 </p>
 <h1>{{ player.name }}</h1>
-<p class="meta">{{ event.name }} · {{ event.date|date:"j. n. Y" }}</p>
+<p class="meta">{{ event.name }} · {{ event.date|date:date_format }}</p>
 
 <dl class="summary">
   <div>
-    <dt>Mesto</dt>
-    <dd>{% if standing.rank %}{{ standing.rank }} od {{ ranked_count }}{% else %}–{% endif %}</dd>
+    <dt>{% t "common.rank" %}</dt>
+    <dd>{% if standing.rank %}{% t "player_detail.rank_of" rank=standing.rank count=ranked_count %}{% else %}–{% endif %}</dd>
   </div>
   <div>
-    <dt>Rezultat</dt>
+    <dt>{% t "common.score" %}</dt>
     <dd class="{{ standing.total|score_class }}">{% if standing.games %}{{ standing.total|format_score }}{% else %}–{% endif %}</dd>
   </div>
   <div>
-    <dt>Igre</dt>
+    <dt>{% t "common.games" %}</dt>
     <dd>{{ standing.games }}</dd>
   </div>
   <div>
-    <dt>Povpr. uvrstitev</dt>
+    <dt>{% t "common.average_placement" %}</dt>
     <dd>{{ standing.average_placement|floatformat:2|default:"–" }}</dd>
   </div>
   <div>
-    <dt>1. / 2. / 3. / 4. mesto</dt>
+    <dt>{% t "player_detail.placement_counts" %}</dt>
     <dd>{{ standing.placement_counts|join:" / " }}</dd>
   </div>
 </dl>
 
-<h2>Igre</h2>
+<h2>{% t "common.games" %}</h2>
 {% if games %}
 <div class="table-wrap">
   <table>
     <thead>
       <tr>
         <th class="num">#</th>
-        <th>Datum in čas</th>
-        <th class="num">Uvrstitev</th>
-        <th class="num">Točke</th>
-        <th class="num">Kazni</th>
-        <th class="num">Rezultat</th>
-        <th class="num">Skupaj</th>
-        <th>Soigralci (uvrstitev točke)</th>
+        <th>{% t "player_detail.date_time" %}</th>
+        <th class="num">{% t "player_detail.placement" %}</th>
+        <th class="num">{% t "common.points" %}</th>
+        <th class="num">{% t "player_detail.penalties" %}</th>
+        <th class="num">{% t "common.score" %}</th>
+        <th class="num">{% t "player_detail.running_total" %}</th>
+        <th>{% t "player_detail.opponents" %}</th>
       </tr>
     </thead>
     <tbody>
       {% for row in games %}
       <tr>
         <td class="num">{{ forloop.counter }}</td>
-        <td>{{ row.game.played_at|date:"j. n. Y, H:i" }}</td>
-        <td class="num">{{ row.placement }}.</td>
+        <td>{{ row.game.played_at|date:datetime_format }}</td>
+        <td class="num">{% t "format.ordinal" number=row.placement %}</td>
         <td class="num">{{ row.points|format_points }}</td>
         <td class="num">{% if row.penalty %}{{ row.penalty|format_points }}{% else %}–{% endif %}</td>
         <td class="num {{ row.score|score_class }}">{{ row.score|format_score }}</td>
@@ -69,6 +71,6 @@
   </table>
 </div>
 {% else %}
-<p class="empty">Igralec na tem dogodku še ni odigral nobene igre.</p>
+<p class="empty">{% t "player_detail.no_games" %}</p>
 {% endif %}
 {% endblock %}
