@@ -54,7 +54,7 @@
 <div class="row">
   <div class="column">
     <h2>Najboljši rezultat</h2>
-    {% if standings %}
+    {% if top_score %}
     <table>
       <thead>
         <tr>
@@ -80,7 +80,7 @@
 
   <div class="column">
     <h2>Izmik 4. mestu</h2>
-    {% if standings %}
+    {% if last_place_evasion %}
     <table>
       <thead>
         <tr>
@@ -90,11 +90,11 @@
         </tr>
       </thead>
       <tbody>
-        {% for standing in standings %}
+        {% for standing in last_place_evasion %}
         <tr>
           <td class="num">{% if standing.rank %}{{ standing.rank }}.{% else %}-{% endif %}</td>
           <td><a href="{% url 'statistika:player_detail' event.pk standing.player.pk %}">{{ standing.player.name }}</a></td>
-          <td class="num">{{ standing.last_place_evasion }}</td>
+          <td class="num">{{ standing.last_place_evasion|floatformat:3|default:"-" }}</td>
         </tr>
         {% endfor %}
       </tbody>

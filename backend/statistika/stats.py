@@ -106,7 +106,7 @@ def event_stats(event) -> list[Standing]:
 
     for standing in stats:
         if standing.games:
-            standing.last_place_evasion = 1- (standing.placement_counts[-1] / standing.games)
+            standing.last_place_evasion = 1 - (standing.placement_counts[-1] / standing.games)
         else:
             standing.games = 0
 

@@ -25,7 +25,7 @@ def ordered_standings(event, type_str):
     elif type_str == 'top_score':
         played_sorted_stats = sorted(played, key=lambda s: -s.max_score)
     elif type_str == 'last_place_evasion':
-        played_sorted_stats = sorted(played, key=lambda s: s.last_place_evasion)
+        played_sorted_stats = sorted(played, key=lambda s: -s.last_place_evasion)
 
     for index, standing in enumerate(played_sorted_stats):
         if index and standing.total == played_sorted_stats[index - 1].total:
