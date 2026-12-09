@@ -2,11 +2,10 @@ from urllib.parse import urlencode
 
 from django.contrib import admin
 from django.db.models import Count, Prefetch
-from django.db import models
-from django.forms import NumberInput
 from django.http import QueryDict
 from django.urls import reverse
 from django.utils.html import format_html
+from django.utils import timezone
 
 from .forms import EventAdminForm, GameResultFormSet
 from .models import Event, Game, GameResult, Player
@@ -148,8 +147,8 @@ class GameResultInline(admin.TabularInline):
 class GameAdmin(admin.ModelAdmin):
     inlines = (GameResultInline,)
     fields = ('event', 'played_at', 'deposit')
-    list_display = ('id', 'event', 'results_summary', 'deposit')
-    list_display_links = ('id', 'event')
+    list_display = ('id', 'date_time_string', 'event', 'results_summary', 'deposit')
+    list_display_links = ('id', 'date_time_string', 'event')
     list_filter = ('event',)
     list_select_related = ('event',)
     ordering = ('-pk',)
@@ -175,3 +174,8 @@ class GameAdmin(admin.ModelAdmin):
         return ', '.join(
             f'{result.player.name} ({format_points(result.points)})' for result in obj.results.all()
         )
+        
+    @admin.display(description='datum in čas')
+    def date_time_string(self, obj):
+        str_format = timezone.localtime(obj.played_at).strftime("%Y-%m-%d %H:%M")
+        return str_format
