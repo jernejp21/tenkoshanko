@@ -55,7 +55,7 @@ def event_detail(request, event_id):
 def player_detail(request, event_id, player_id):
     event = get_object_or_404(Event, pk=event_id)
     player = get_object_or_404(event_players(event), pk=player_id)
-    standings = event_stats(event)
+    standings = ordered_standings(event, 'standings')
     context = {
         'event': event,
         'player': player,
