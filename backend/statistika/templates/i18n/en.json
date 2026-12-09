@@ -1,0 +1,62 @@
+{
+  "site": {
+    "name": "Mahjong Statistics",
+    "events": "Events",
+    "admin": "Administration",
+    "language": "Language"
+  },
+  "format": {
+    "date": "Y-m-d",
+    "datetime": "Y-m-d, H:i",
+    "ordinal": "{number}"
+  },
+  "common": {
+    "rank": "Rank",
+    "score": "Score",
+    "points": "Points",
+    "games": "Games",
+    "average_placement": "Avg. placement"
+  },
+  "event_list": {
+    "event": "Event",
+    "date": "Date",
+    "location": "Location",
+    "players": "Players",
+    "empty": "There are no events yet."
+  },
+  "event_detail": {
+    "player_count": "players: {count}",
+    "edit_in_admin": "Edit in administration",
+    "standings": "Standings",
+    "player": "Player",
+    "country": "Country",
+    "ema_number": "EMA no.",
+    "place_1": "1st",
+    "place_2": "2nd",
+    "place_3": "3rd",
+    "place_4": "4th",
+    "no_players": "No players are registered for this event yet.",
+    "top_score": "Top score",
+    "last_place_evasion": "4th place avoidance",
+    "rules": {
+      "title": "Scoring rules",
+      "points": "Starting points: {starting_points}, return points: {return_points}.",
+      "points_with_oka": "Starting points: {starting_points}, return points: {return_points}, oka: {oka} (awarded to 1st place).",
+      "uma": "Uma:",
+      "formula": "Game score = (final points - return points) / 1000 - penalties + uma.",
+      "formula_with_oka": "Game score = (final points - return points) / 1000 - penalties + uma + oka.",
+      "ties": "Tied players share the better placement and split the bonuses of their places evenly.",
+      "penalties": "Penalties do not affect the placement."
+    }
+  },
+  "player_detail": {
+    "rank_of": "{rank} of {count}",
+    "placement_counts": "1st / 2nd / 3rd / 4th place",
+    "date_time": "Date and time",
+    "placement": "Placement",
+    "penalties": "Penalties",
+    "running_total": "Total",
+    "opponents": "Opponents (placement points)",
+    "no_games": "The player has not played any games at this event yet."
+  }
+}

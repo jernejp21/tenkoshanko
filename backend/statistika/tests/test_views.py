@@ -3,6 +3,7 @@ from fractions import Fraction
 
 from django.test import TestCase
 from django.urls import reverse
+from django.utils import translation
 
 from statistika.models import Event, Player
 from statistika.stats import event_stats
@@ -111,3 +112,38 @@ class PublicViewsTests(StatisticsTestCase):
             [(1, 20, Fraction(-2600, 1000))],
         )
         self.assertContains(response, '20')
+
+
+class LanguageTests(StatisticsTestCase):
+    def setUp(self):
+        # A request to an English page leaves English active in this thread.
+        self.addCleanup(translation.deactivate)
+
+    def test_slovenian_is_default_regardless_of_browser_language(self):
+        headers = {'accept-language': 'en'}
+        response = self.client.get(self.event.get_absolute_url(), headers=headers)
+        self.assertContains(response, '<html lang="sl">')
+        self.assertContains(response, 'Lestvica')
+        self.assertContains(response, f'<a href="/en/dogodek/{self.event.pk}/" lang="en"')
+
+        response = self.client.get(reverse('admin:login'), headers=headers)
+        self.assertContains(response, '<html lang="sl"')
+
+    def test_pages_in_english(self):
+        with translation.override('en'):
+            event_url = self.event.get_absolute_url()
+            player_url = reverse('statistika:player_detail', args=[self.event.pk, self.ana.pk])
+            pages = {
+                reverse('statistika:event_list'): ['Location', '3 May 2025', event_url],
+                event_url: ['Standings', '+ 21.1', '▲ 32.5', '1.50', 'Starting points: 30,000', player_url],
+                player_url: ['3 of 4', 'Date and time', '+ 17.4', '32,400'],
+            }
+        for url, texts in pages.items():
+            with self.subTest(url=url):
+                self.assertTrue(url.startswith('/en/'))
+                response = self.client.get(url)
+                self.assertContains(response, '<html lang="en">')
+                for text in texts:
+                    self.assertContains(response, text)
+                # Link to the same page in Slovenian.
+                self.assertContains(response, f'<a href="{url.removeprefix("/en")}" lang="sl"')

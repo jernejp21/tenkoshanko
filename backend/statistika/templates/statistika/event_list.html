@@ -1,23 +1,25 @@
 {% extends "statistika/base.html" %}
+{% load statistika_i18n %}
 
 {% block content %}
-<h1>Dogodki</h1>
+{% t "format.date" as date_format %}
+<h1>{% t "site.events" %}</h1>
 {% if events %}
 <div class="table-wrap">
   <table>
     <thead>
       <tr>
-        <th>Dogodek</th>
-        <th>Datum</th>
-        <th>Kraj</th>
-        <th class="num">Igralci</th>
+        <th>{% t "event_list.event" %}</th>
+        <th>{% t "event_list.date" %}</th>
+        <th>{% t "event_list.location" %}</th>
+        <th class="num">{% t "event_list.players" %}</th>
       </tr>
     </thead>
     <tbody>
       {% for event in events %}
       <tr>
         <td><a href="{{ event.get_absolute_url }}">{{ event.name }}</a></td>
-        <td>{{ event.date|date:"j. n. Y" }}</td>
+        <td>{{ event.date|date:date_format }}</td>
         <td>{{ event.location|default:"–" }}</td>
         <td class="num">{{ event.player_count }}</td>
       </tr>
@@ -26,6 +28,6 @@
   </table>
 </div>
 {% else %}
-<p class="empty">Ni še nobenega dogodka.</p>
+<p class="empty">{% t "event_list.empty" %}</p>
 {% endif %}
 {% endblock %}

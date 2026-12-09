@@ -1,40 +1,41 @@
 {% extends "statistika/base.html" %}
-{% load statistika_format %}
+{% load statistika_format statistika_i18n %}
 
-{% block title %}{{ event.name }} – Mahjong statistika{% endblock %}
+{% block title %}{{ event.name }} – {% t "site.name" %}{% endblock %}
 
 {% block content %}
-<p class="breadcrumbs"><a href="{% url 'statistika:event_list' %}">Dogodki</a> > {{ event.name }}</p>
+{% t "format.date" as date_format %}
+<p class="breadcrumbs"><a href="{% url 'statistika:event_list' %}">{% t "site.events" %}</a> > {{ event.name }}</p>
 <h1>{{ event.name }}</h1>
 <p class="meta">
-  {{ event.date|date:"j. n. Y" }}{% if event.location %} · {{ event.location }}{% endif %}
-  · igralcev: {{ standings|length }}
-  {% if user.is_staff %} · <a href="{% url 'admin:statistika_event_change' event.pk %}">Uredi v administraciji</a>{% endif %}
+  {{ event.date|date:date_format }}{% if event.location %} · {{ event.location }}{% endif %}
+  · {% t "event_detail.player_count" count=standings|length %}
+  {% if user.is_staff %} · <a href="{% url 'admin:statistika_event_change' event.pk %}">{% t "event_detail.edit_in_admin" %}</a>{% endif %}
 </p>
 
-<h2>Lestvica</h2>
+<h2>{% t "event_detail.standings" %}</h2>
 {% if standings %}
 <div class="table-wrap">
   <table>
     <thead>
       <tr>
-        <th class="num">Mesto</th>
-        <th>Igralec</th>
-        <th>Država</th>
-        <th>Rezultat</th>
-        <th>EMA št.</th>
-        <th class="num">Igre</th>
-        <th class="num">Povpr. uvrstitev</th>
-        <th class="num">1.</th>
-        <th class="num">2.</th>
-        <th class="num">3.</th>
-        <th class="num">4.</th>
+        <th class="num">{% t "common.rank" %}</th>
+        <th>{% t "event_detail.player" %}</th>
+        <th>{% t "event_detail.country" %}</th>
+        <th>{% t "common.score" %}</th>
+        <th>{% t "event_detail.ema_number" %}</th>
+        <th class="num">{% t "common.games" %}</th>
+        <th class="num">{% t "common.average_placement" %}</th>
+        <th class="num">{% t "event_detail.place_1" %}</th>
+        <th class="num">{% t "event_detail.place_2" %}</th>
+        <th class="num">{% t "event_detail.place_3" %}</th>
+        <th class="num">{% t "event_detail.place_4" %}</th>
       </tr>
     </thead>
     <tbody>
       {% for standing in standings %}
       <tr>
-        <td class="num">{% if standing.rank %}{{ standing.rank }}.{% else %}-{% endif %}</td>
+        <td class="num">{% if standing.rank %}{% t "format.ordinal" number=standing.rank %}{% else %}-{% endif %}</td>
         <td><a href="{% url 'statistika:player_detail' event.pk standing.player.pk %}">{{ standing.player.name }}</a></td>
         <td>{{ standing.player.country }}</td>
         <td class="{{ standing.total|score_class }}">{% if standing.games %}{{ standing.total|format_score }}{% else %}–{% endif %}</td>
@@ -48,25 +49,25 @@
   </table>
 </div>
 {% else %}
-<p class="empty">Na dogodek še ni prijavljen noben igralec.</p>
+<p class="empty">{% t "event_detail.no_players" %}</p>
 {% endif %}
 
 <div class="row">
   <div class="column">
-    <h2>Najboljši rezultat</h2>
+    <h2>{% t "event_detail.top_score" %}</h2>
     {% if top_score %}
     <table>
       <thead>
         <tr>
-          <th class="num">Mesto</th>
-          <th>Igralec</th>
-          <th>Točke</th>
+          <th class="num">{% t "common.rank" %}</th>
+          <th>{% t "event_detail.player" %}</th>
+          <th>{% t "common.points" %}</th>
         </tr>
       </thead>
       <tbody>
         {% for score in top_score %}
         <tr>
-          <td class="num">{% if score.rank %}{{ score.rank }}.{% else %}-{% endif %}</td>
+          <td class="num">{% if score.rank %}{% t "format.ordinal" number=score.rank %}{% else %}-{% endif %}</td>
           <td><a href="{% url 'statistika:player_detail' event.pk score.player.pk %}">{{ score.player.name }}</a></td>
           <td>{{ score.max_score }}</td>
         </tr>
@@ -74,25 +75,25 @@
       </tbody>
     </table>
     {% else %}
-    <p class="empty">Na dogodek še ni prijavljen noben igralec.</p>
+    <p class="empty">{% t "event_detail.no_players" %}</p>
     {% endif %}
   </div>
 
   <div class="column">
-    <h2>Izmik 4. mestu</h2>
+    <h2>{% t "event_detail.last_place_evasion" %}</h2>
     {% if last_place_evasion %}
     <table>
       <thead>
         <tr>
-          <th class="num">Mesto</th>
-          <th>Igralec</th>
+          <th class="num">{% t "common.rank" %}</th>
+          <th>{% t "event_detail.player" %}</th>
           <th></th>
         </tr>
       </thead>
       <tbody>
         {% for standing in last_place_evasion %}
         <tr>
-          <td class="num">{% if standing.rank %}{{ standing.rank }}.{% else %}-{% endif %}</td>
+          <td class="num">{% if standing.rank %}{% t "format.ordinal" number=standing.rank %}{% else %}-{% endif %}</td>
           <td><a href="{% url 'statistika:player_detail' event.pk standing.player.pk %}">{{ standing.player.name }}</a></td>
           <td>{{ standing.last_place_evasion|floatformat:3|default:"-" }}</td>
         </tr>
@@ -100,22 +101,25 @@
       </tbody>
     </table>
     {% else %}
-    <p class="empty">Na dogodek še ni prijavljen noben igralec.</p>
+    <p class="empty">{% t "event_detail.no_players" %}</p>
     {% endif %}
   </div>
 </div>
 
-<h2>Pravila točkovanja</h2>
+<h2>{% t "event_detail.rules.title" %}</h2>
 <ul class="rules">
   <li>
-    Začetne točke: {{ rules.starting_points|format_points }}, vračilo: {{ rules.return_points|format_points }}{% if rules.oka %},
-    oka: {{ rules.oka|format_points }} (pripade 1. mestu){% endif %}.
+    {% if rules.oka %}
+    {% t "event_detail.rules.points_with_oka" starting_points=rules.starting_points|format_points return_points=rules.return_points|format_points oka=rules.oka|format_points %}
+    {% else %}
+    {% t "event_detail.rules.points" starting_points=rules.starting_points|format_points return_points=rules.return_points|format_points %}
+    {% endif %}
   </li>
-  <li>Uma: {% for value in rules.uma %}{{ value|format_score }}{% if not forloop.last %} / {% endif %}{% endfor %}.</li>
+  <li>{% t "event_detail.rules.uma" %} {% for value in rules.uma %}{{ value|format_score }}{% if not forloop.last %} / {% endif %}{% endfor %}.</li>
   <li>
-    Rezultat igre = (končne točke - vračilo) / 1000 - kazni + uma{% if rules.oka %} + oka{% endif %}.
-    Izenačeni igralci si delijo boljšo uvrstitev in bonuse svojih mest razdelijo enakomerno.
-    Kazni ne vplivajo na uvrstitev.
+    {% if rules.oka %}{% t "event_detail.rules.formula_with_oka" %}{% else %}{% t "event_detail.rules.formula" %}{% endif %}
+    {% t "event_detail.rules.ties" %}
+    {% t "event_detail.rules.penalties" %}
   </li>
 </ul>
 {% endblock %}

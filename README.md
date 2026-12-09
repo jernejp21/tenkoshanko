@@ -14,6 +14,9 @@ Django aplikacija za vodenje statistike odigranih iger riichi mahjonga na dogodk
   | `/dogodek/<id>/` | lestvica dogodka: skupni rezultat, število iger, povprečna uvrstitev, število 1./2./3./4. mest, najboljši rezultat, izmik 4. mestu |
   | `/dogodek/<id>/igralec/<id>/` | igralec na dogodku: povzetek in vse njegove igre (uvrstitev, točke, kazni, rezultat, sprotni seštevek, soigralci) |
 
+  Javne strani so v slovenščini in angleščini. Angleška različica je na istih URL-jih s predpono `/en/`
+  (npr. `/en/dogodek/<id>/`). Med jezikoma se preklopi s povezavama SL | EN v glavi strani (glej [Prevodi](#prevodi)).
+
 Statistika se vodi ločeno za vsak dogodek posebej.
 
 ## Točkovanje
@@ -43,7 +46,8 @@ cd backend
 ..\.venv\Scripts\python.exe manage.py runserver --settings=tenkoshanko.settings_devel
 ```
 
-Javne strani so na <http://127.0.0.1:8000/>, administracija pa na <http://127.0.0.1:8000/admin/>.
+Javne strani so na <http://127.0.0.1:8000/> (angleška različica na <http://127.0.0.1:8000/en/>), administracija pa
+na <http://127.0.0.1:8000/admin/>.
 
 ## Vnos podatkov
 
@@ -59,6 +63,23 @@ Javne strani so na <http://127.0.0.1:8000/>, administracija pa na <http://127.0.
 Igralca, ki že ima igre na dogodku, ni mogoče odstraniti z dogodka. Igralca z odigranimi igrami tudi ni mogoče
 izbrisati. Če ste igralcema v igri zamenjali točke, popravite točke, ne igralcev.
 
+## Prevodi
+
+Besedila javnih strani so v datotekah JSON `backend/statistika/templates/i18n/<koda jezika>.json` (`sl.json`,
+`en.json`). Vse datoteke morajo imeti enake ključe (to preverjajo testi).
+
+- Besedila so združena v gnezdene sklope. Predloga se na besedilo sklicuje s ključem, v katerem so ravni ločene s
+  piko, npr. `{% t "event_list.empty" %}`.
+- Besedila so navaden tekst (brez HTML). `{ime}` v besedilu se nadomesti z vrednostjo, podano v predlogi, npr.
+  `"rank_of": "{rank} of {count}"` in `{% t "player_detail.rank_of" rank=standing.rank count=ranked_count %}`.
+- Sklop `format` določa obliko datuma (`date`, `datetime`, zapis kot pri Djangovem filtru `date`) in vrstilnega
+  števila (`ordinal`). Decimalno ločilo in ločilo tisočic se jeziku prilagodita samodejno.
+- Če besedila v izbranem jeziku ni, se uporabi slovensko, če ga ni niti tam, pa se izpiše ključ.
+- Razvojni strežnik spremembe datotek JSON upošteva brez ponovnega zagona, produkcijskega pa je treba ponovno zagnati.
+- **Nov jezik:** dodajte datoteko `<koda>.json` z vsemi ključi in jezik dodajte v `LANGUAGES` v `settings.py` in
+  `settings_devel.py`. Strani v novem jeziku bodo pod `/<koda>/`.
+- Administracija je vedno v slovenščini. Vneseni podatki (imena dogodkov, kraji, države igralcev) se ne prevajajo.
+
 ## Testi
 
 ```powershell
@@ -68,13 +89,14 @@ cd backend
 
 ## Struktura
 
-- `backend/tenkoshanko/`: nastavitve Django projekta (`LANGUAGE_CODE='sl'`, `TIME_ZONE='Europe/Ljubljana'`).
+- `backend/tenkoshanko/`: nastavitve Django projekta (`LANGUAGE_CODE='sl'`, `LANGUAGES`, `TIME_ZONE='Europe/Ljubljana'`).
 - `backend/statistika/`: aplikacija.
   - `models.py`: modeli.
   - `scoring.py`: točkovanje.
   - `stats.py`: lestvica in statistika igralca.
   - `admin.py` in `forms.py`: administracija in preverjanje vnosa.
   - `views.py`, `templates/` in `static/`: javne strani.
+  - `translations.py`, `templatetags/statistika_i18n.py` in `templates/i18n/`: prevodi javnih strani.
   - `tests/`: testi.
 
 ## Opombe
