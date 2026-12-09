@@ -39,7 +39,7 @@
         <td><a href="{% url 'statistika:player_detail' event.pk standing.player.pk %}">{{ standing.player.name }}</a></td>
         <td>{{ standing.player.country }}</td>
         <td class="{{ standing.total|score_class }}">{% if standing.games %}{{ standing.total|format_score }}{% else %}–{% endif %}</td>
-        <td>{{ standing.player.ema_number }}</td>
+        <td>{% if standing.player.ema_number %}{{ standing.player.ema_number }}{% else %}–{% endif %}</td>
         <td class="num">{{ standing.games }}</td>
         <td class="num">{{ standing.average_placement|floatformat:2|default:"-" }}</td>
         {% for count in standing.placement_counts %}<td class="num">{{ count }}</td>{% endfor %}
