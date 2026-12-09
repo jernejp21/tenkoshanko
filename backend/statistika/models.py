@@ -94,12 +94,12 @@ class Game(models.Model):
     )
 
     class Meta:
-        ordering = ['played_at', 'pk']
+        ordering = ['pk']
         verbose_name = 'igra'
         verbose_name_plural = 'igre'
 
     def __str__(self):
-        if self.pk is None or self.played_at is None:
+        if self.pk is None:
             return 'Nova igra'
         played_at = date_format(timezone.localtime(self.played_at), 'SHORT_DATETIME_FORMAT')
         return f'Igra {self.pk} ({played_at})'

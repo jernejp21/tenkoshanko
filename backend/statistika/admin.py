@@ -148,12 +148,11 @@ class GameResultInline(admin.TabularInline):
 class GameAdmin(admin.ModelAdmin):
     inlines = (GameResultInline,)
     fields = ('event', 'played_at', 'deposit')
-    list_display = ('id', 'played_at', 'event', 'results_summary', 'deposit')
-    list_display_links = ('id', 'played_at')
+    list_display = ('id', 'event', 'results_summary', 'deposit')
+    list_display_links = ('id', 'event')
     list_filter = ('event',)
     list_select_related = ('event',)
-    date_hierarchy = 'played_at'
-    ordering = ('-played_at', '-pk')
+    ordering = ('-pk',)
 
     def get_queryset(self, request):
         return (
