@@ -62,6 +62,11 @@ class EventAdmin(admin.ModelAdmin):
         ),
         ('Igre', {'fields': ('games_overview',)}),
     )
+    
+    def get_form(self, request, obj=None, change=False, **kwargs):
+        form = super(EventAdmin, self).get_form(request, obj, **kwargs)
+        form.base_fields['players'].widget.can_add_related = False
+        return form
 
     def get_queryset(self, request):
         return (
@@ -121,6 +126,15 @@ class GameResultInline(admin.TabularInline):
         except (TypeError, ValueError):
             formset.event_id = None
         return formset
+    
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        formfield = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if db_field.name == 'player':
+            formfield.widget.can_add_related = False
+            formfield.widget.can_change_related = False
+            formfield.widget.can_view_related = False
+            formfield.widget.can_delete_related = False
+        return formfield
 
     def _scored_result(self, obj):
         if obj is None or obj.pk is None:
@@ -161,6 +175,13 @@ class GameAdmin(admin.ModelAdmin):
                 Prefetch('results', queryset=GameResult.objects.select_related('player'))
             )
         )
+        
+    def get_form(self, request, obj=None, change=False, **kwargs):
+        form = super(GameAdmin, self).get_form(request, obj, **kwargs)
+        form.base_fields['event'].widget.can_add_related = False
+        form.base_fields['event'].widget.can_change_related = False
+        form.base_fields['event'].widget.can_view_related = False
+        return form
 
     def get_changeform_initial_data(self, request):
         initial = super().get_changeform_initial_data(request)
