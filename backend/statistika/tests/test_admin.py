@@ -157,6 +157,7 @@ class EventAdminTests(AdminTestCase):
             'name': self.event.name,
             'date': '2025-05-03',
             'location': '',
+            'visible': 'on',
             'players': [player.pk for player in players],
             'starting_points': 30000,
             'return_points': 30000,
@@ -181,6 +182,14 @@ class EventAdminTests(AdminTestCase):
 
         self.assert_saved(self.client.post(url, self.event_data(self.players[:4])))
         self.assertNotIn(self.players[4], self.event.players.all())
+
+    def test_event_can_be_hidden(self):
+        data = self.event_data(self.players)
+        del data['visible']
+        url = reverse('admin:statistika_event_change', args=[self.event.pk])
+        self.assert_saved(self.client.post(url, data))
+        self.event.refresh_from_db()
+        self.assertFalse(self.event.visible)
 
     def test_invalid_scoring_rules_are_rejected(self):
         cases = [

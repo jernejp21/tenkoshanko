@@ -40,12 +40,12 @@ class PlayerAdmin(admin.ModelAdmin):
 @admin.register(Event)
 class EventAdmin(admin.ModelAdmin):
     form = EventAdminForm
-    list_display = ('name', 'date', 'location', 'player_count')
+    list_display = ('name', 'date', 'location', 'player_count', 'visible')
     search_fields = ('name', 'location')
     filter_horizontal = ('players',)
     readonly_fields = ('games_overview',)
     fieldsets = (
-        (None, {'fields': ('name', 'date', 'location', 'players')}),
+        (None, {'fields': ('name', 'date', 'location', 'visible', 'players')}),
         (
             'Točkovanje',
             {

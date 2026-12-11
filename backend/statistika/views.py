@@ -6,7 +6,7 @@ from .stats import event_players, event_stats, player_event_games
 
 
 def event_list(request):
-    events = Event.objects.annotate(
+    events = Event.objects.filter(visible=True).annotate(
         player_count=Count('players', distinct=True)
     )
     return render(request, 'statistika/event_list.html', {'events': events})

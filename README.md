@@ -4,13 +4,15 @@ Django aplikacija za vodenje statistike odigranih iger riichi mahjonga na dogodk
 
 - **Administracija** (`/admin/`, prijava potrebna): igralci, dogodki in igre.
   - Igralec ima ID (samodejno), ime, državo in EMA št.(poljubno). Igralci so skupni in lahko nastopajo na več dogodkih.
-  - Dogodek ima ime, datum, kraj, prijavljene igralce, pravila točkovanja in poljubno število iger.
+  - Dogodek ima ime, datum, kraj, oznako »viden«, prijavljene igralce, pravila točkovanja in poljubno število iger.
+    Dogodek, ki ni viden, ni prikazan v seznamu dogodkov, njegove strani pa so še vedno dostopne prek neposredne
+    povezave (npr. z gumbom »Poglej na strani« v administraciji).
   - Igra ima datum in čas, polog ter natanko 4 različne igralce dogodka z njihovimi končnimi točkami in kaznimi.
 - **Javne strani** (brez prijave):
 
   | URL | Vsebina |
   |---|---|
-  | `/` | seznam dogodkov |
+  | `/` | seznam vidnih dogodkov |
   | `/dogodek/<id>/` | lestvica dogodka: skupni rezultat, število iger, povprečna uvrstitev, število 1./2./3./4. mest, najboljši rezultat, izmik 4. mestu |
   | `/dogodek/<id>/igralec/<id>/` | igralec na dogodku: povzetek in vse njegove igre (uvrstitev, točke, kazni, rezultat, sprotni seštevek, soigralci) |
 
