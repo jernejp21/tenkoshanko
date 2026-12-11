@@ -63,6 +63,11 @@ class PublicViewsTests(StatisticsTestCase):
         self.assertContains(response, self.event.get_absolute_url())
         self.assertContains(response, 'Ljubljana')
 
+    def test_hidden_event_is_not_listed(self):
+        Event.objects.create(name='Skriti turnir', date=datetime.date(2025, 6, 1), visible=False)
+        response = self.client.get(reverse('statistika:event_list'))
+        self.assertEqual(list(response.context['events']), [self.event])
+
     def test_event_detail(self):
         response = self.client.get(self.event.get_absolute_url())
         self.assertEqual(response.status_code, 200)
@@ -134,7 +139,7 @@ class LanguageTests(StatisticsTestCase):
             event_url = self.event.get_absolute_url()
             player_url = reverse('statistika:player_detail', args=[self.event.pk, self.ana.pk])
             pages = {
-                reverse('statistika:event_list'): ['Location', '3 May 2025', event_url],
+                reverse('statistika:event_list'): ['Location', '2025-05-03', event_url],
                 event_url: ['Standings', '+ 21.1', '▲ 32.5', '1.50', 'Starting points: 30,000', player_url],
                 player_url: ['3 of 4', 'Date and time', '+ 17.4', '32,400'],
             }

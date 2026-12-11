@@ -25,6 +25,12 @@ class Event(models.Model):
     name = models.CharField('ime', max_length=200)
     date = models.DateField('datum')
     location = models.CharField('kraj', max_length=200, blank=True)
+    visible = models.BooleanField(
+        'prikaži dogodek',
+        default=True,
+        help_text='Viden dogodek je prikazan v seznamu dogodkov na javni strani. Skrit dogodek ni '
+        'na seznamu, je pa še vedno dostopen prek neposredne povezave.',
+    )
     players = models.ManyToManyField(
         Player, related_name='events', blank=True, verbose_name='igralci'
     )
