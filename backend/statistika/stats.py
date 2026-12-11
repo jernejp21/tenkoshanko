@@ -95,22 +95,24 @@ def event_players(event):
 
 def event_stats(event) -> list[Standing]:
     """Return the event's stats"""
-    stats =[Standing(player) for player in event_players(event)]
+    stats_dict ={player.pk:Standing(player) for player in event_players(event)}
     for _game, results in scored_games(event):
         for scored_result in results:
-            standing = stats[scored_result.player.pk - 1]
+            standing = stats_dict[scored_result.player.pk ]
             standing.games += 1
             standing.total += scored_result.score
             standing.max_score = max(scored_result.points, standing.max_score)
             standing.placement_counts[scored_result.placement - 1] += 1
 
-    for standing in stats:
+    for _key, standing in stats_dict.items():
         if standing.games:
             standing.last_place_evasion = 1 - (standing.placement_counts[-1] / standing.games)
         else:
             standing.games = 0
 
-    return stats
+    stats_list = list(stats_dict.values())
+
+    return stats_list
 
 
 def player_event_games(event, player):

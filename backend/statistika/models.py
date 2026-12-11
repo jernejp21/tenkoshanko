@@ -18,7 +18,8 @@ class Player(models.Model):
         verbose_name_plural = 'igralci'
 
     def __str__(self):
-        return self.name
+        ret_str = f"ID: {self.pk} | {self.name}"
+        return ret_str
 
 
 class Event(models.Model):
