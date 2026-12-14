@@ -19,7 +19,7 @@ class Player(models.Model):
         verbose_name_plural = T('models.player.name_plural')
 
     def __str__(self):
-        ret_str = f"ID: {self.id} | {self.name}"
+        ret_str = f"{self.name} (#{self.id})"
         return ret_str
 
 
@@ -61,7 +61,7 @@ class Event(models.Model):
         verbose_name_plural = T('models.event.name_plural')
 
     def __str__(self):
-        return self.name
+        return f"{self.name}"
 
     def get_absolute_url(self):
         return reverse('statistika:event_detail', args=[self.id])
@@ -143,5 +143,5 @@ class GameResult(models.Model):
         ]
 
     def __str__(self):
-        player = self.player if self.player_id is not None else '?'
-        return f'{player} ({self.points})'
+        player = self.player if self.player.id is not None else '?'
+        return f"{player} - {self.points}"
