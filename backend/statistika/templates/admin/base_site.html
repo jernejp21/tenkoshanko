@@ -1,15 +1,89 @@
 {% extends "admin/base_site.html" %}
-{% load statistika_i18n %}
+{% load i18n statistika_i18n %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+  #header .languages {
+    position: relative;
+    margin-left: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  #header .language-button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--header-link-color);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  #header .language-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 1;
+    min-width: max-content;
+    margin-top: 15px;
+    padding: 0.25rem 0;
+    background: var(--body-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Bridges the gap above the menu so it stays open while the mouse moves into it. */
+  #header .language-menu::before {
+    content: "";
+    position: absolute;
+    top: -18px;
+    left: 0;
+    right: 0;
+    height: 18px;
+  }
+
+  #header .languages:hover .language-menu,
+  #header .languages:focus-within .language-menu {
+    display: block;
+  }
+
+  #header .language-menu a:link,
+  #header .language-menu a:visited,
+  #header .language-menu .current {
+    display: block;
+    padding: 0.3rem 0.75rem;
+    color: var(--link-fg);
+    text-decoration: none;
+  }
+
+  #header .language-menu a:hover,
+  #header .language-menu a:focus {
+    /*background: #f4f6f8;*/
+    text-decoration: none;
+  }
+
+  #header .language-menu .current {
+    text-decoration: underline;
+  }
+</style>
+{% endblock %}
 
 {% block nav-global %}
+{% get_current_language as LANGUAGE_CODE %}
 {% language_links as languages %}
-<div class="language-links" style="margin-left: auto; padding: 0 20px; align-self: center;">
-  {% for language in languages %}
-  {% if language.current %}
-  <strong lang="{{ language.code }}" title="{{ language.name }}">{{ language.code|upper }}</strong>
-  {% else %}
-  <a href="{{ language.url }}" lang="{{ language.code }}" hreflang="{{ language.code }}" title="{{ language.name }}">{{ language.code|upper }}</a>
-  {% endif %}
-  {% endfor %}
+<div class="languages">
+  <button type="button" class="language-button" aria-label="{% t 'site.language' %}: {{ LANGUAGE_CODE|upper }}">{{ LANGUAGE_CODE|upper }} &#9662;</button>
+  <div class="language-menu">
+    {% for language in languages %}
+    {% if language.current %}
+    <span class="current" lang="{{ language.code }}" aria-current="true">{{ language.name }}</span>
+    {% else %}
+    <a href="{{ language.url }}" lang="{{ language.code }}" hreflang="{{ language.code }}">{{ language.name }}</a>
+    {% endif %}
+    {% endfor %}
+  </div>
 </div>
 {% endblock %}

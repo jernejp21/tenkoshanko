@@ -49,24 +49,64 @@ a {
 }
 
 .site-header .languages {
-  display: flex;
-  gap: 0.5rem;
+  position: relative;
   font-size: 0.85rem;
   font-weight: 600;
 }
 
-.site-header .languages a {
-  opacity: 0.7;
-}
-
-.site-header .languages a:hover,
-.site-header .languages a:focus {
-  opacity: 1;
-}
-
-.site-header .languages .current {
+.site-header .language-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: #fff;
-  border-bottom: 2px solid #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.site-header .language-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1;
+  min-width: max-content;
+  margin-top: 15px;
+  padding: 0.25rem 0;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Bridges the gap above the menu so it stays open while the mouse moves into it. */
+.site-header .language-menu::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: 0;
+  right: 0;
+  height: 18px;
+}
+
+.site-header .languages:hover .language-menu,
+.site-header .languages:focus-within .language-menu {
+  display: block;
+}
+
+.site-header .language-menu a,
+.site-header .language-menu .current {
+  display: block;
+  padding: 0.3rem 0.75rem;
+  color: var(--accent);
+}
+
+.site-header .language-menu a:hover,
+.site-header .language-menu a:focus {
+  background: var(--bg-alt);
+}
+
+.site-header .language-menu .current {
+  text-decoration: underline;
 }
 
 @media (max-width: 30rem) {

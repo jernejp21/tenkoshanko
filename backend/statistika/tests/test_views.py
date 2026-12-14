@@ -125,6 +125,18 @@ class LanguageTests(StatisticsTestCase):
         # A request to an English page leaves English active in this thread.
         self.addCleanup(translation.deactivate)
 
+    def test_language_menu_preserves_page_and_query(self):
+        response = self.client.get(f'{self.event.get_absolute_url()}?sort=standings')
+        self.assertContains(response, '<div class="language-menu">')
+        self.assertContains(response, '>SL &#9662;</button>', html=False)
+        self.assertContains(response, 'lang="sl" aria-current="true"')
+        self.assertContains(response, f'href="/en/dogodek/{self.event.pk}/?sort=standings" lang="en"')
+
+        response = self.client.get(f'/en/dogodek/{self.event.pk}/?sort=standings')
+        self.assertContains(response, '>EN &#9662;</button>', html=False)
+        self.assertContains(response, 'lang="en" aria-current="true"')
+        self.assertContains(response, f'href="/dogodek/{self.event.pk}/?sort=standings" lang="sl"')
+
     def test_slovenian_is_default_regardless_of_browser_language(self):
         headers = {'accept-language': 'en'}
         response = self.client.get(self.event.get_absolute_url(), headers=headers)
