@@ -49,7 +49,7 @@ cd backend
 ```
 
 Javne strani so na <http://127.0.0.1:8000/> (angleška različica na <http://127.0.0.1:8000/en/>), administracija pa
-na <http://127.0.0.1:8000/admin/>.
+na <http://127.0.0.1:8000/admin/> (angleška različica na <http://127.0.0.1:8000/en/admin/>).
 
 ## Vnos podatkov
 
@@ -67,7 +67,7 @@ izbrisati. Če ste igralcema v igri zamenjali točke, popravite točke, ne igral
 
 ## Prevodi
 
-Besedila javnih strani so v datotekah JSON `backend/statistika/templates/i18n/<koda jezika>.json` (`sl.json`,
+Besedila javnih strani in administracije so v datotekah JSON `backend/statistika/templates/i18n/<koda jezika>.json` (`sl.json`,
 `en.json`). Vse datoteke morajo imeti enake ključe (to preverjajo testi).
 
 - Besedila so združena v gnezdene sklope. Predloga se na besedilo sklicuje s ključem, v katerem so ravni ločene s
@@ -80,7 +80,10 @@ Besedila javnih strani so v datotekah JSON `backend/statistika/templates/i18n/<k
 - Razvojni strežnik spremembe datotek JSON upošteva brez ponovnega zagona, produkcijskega pa je treba ponovno zagnati.
 - **Nov jezik:** dodajte datoteko `<koda>.json` z vsemi ključi in jezik dodajte v `LANGUAGES` v `settings.py` in
   `settings_devel.py`. Strani v novem jeziku bodo pod `/<koda>/`.
-- Administracija je vedno v slovenščini. Vneseni podatki (imena dogodkov, kraji, države igralcev) se ne prevajajo.
+- Besedila administracije (imena modelov in polj, pomoč, napake pri vnosu) so v sklopih `admin`, `models` in `errors`
+  istih datotek JSON. Django sam prevaja svoja besedila (gumbi, sporočila).
+- Administracija je v slovenščini na `/admin/` in v angleščini na `/en/admin/`. Jezik se zamenja z gumbom `SL` / `EN`
+  v glavi administracije. Vneseni podatki (imena dogodkov, kraji, države igralcev) se ne prevajajo.
 
 ## Testi
 
@@ -105,6 +108,6 @@ cd backend
 
 - Osebje, ki ni superuser, potrebuje dovoljenja za vse modele aplikacije `statistika`, tudi za
   »rezultate igralcev«, ki se urejajo znotraj igre.
-- Nekatera besedila administracije (npr. »- Select an option -« in sporočilo po shranjevanju) so v angleščini,
-  ker jih uradni slovenski prevod Djanga ne vsebuje.
+- Nekatera besedila administracije (npr. »- Select an option -« in sporočilo po shranjevanju) so v slovenščini
+  lahko v angleščini, ker jih uradni slovenski prevod Djanga ne vsebuje.
 - Nastavitve (`SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`) so razvojne. Pred objavo na strežniku jih je treba prilagoditi.

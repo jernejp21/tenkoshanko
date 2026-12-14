@@ -58,5 +58,81 @@
     "running_total": "Skupaj",
     "opponents": "Soigralci (uvrstitev točke)",
     "no_games": "Igralec na tem dogodku še ni odigral nobene igre."
+  },
+  "admin": {
+    "site_header": "Mahjong statistika",
+    "index_title": "Administracija",
+    "scoring": "Točkovanje",
+    "scoring_description": "Privzete vrednosti ustrezajo pravilom EMA. Uvrstitev in rezultat se izračunata samodejno iz končnih točk; izenačeni igralci si bonuse (umo in oko) svojih mest razdelijo, kazni pa se odštejejo od rezultata.",
+    "games": "Igre",
+    "event_player_count": "igralci",
+    "event_games": "igre dogodka",
+    "event_games_unsaved": "Igre lahko dodajate, ko dogodek shranite.",
+    "event_game_list": "Seznam iger ({count})",
+    "event_add_game": "Dodaj igro",
+    "result_placement": "uvrstitev",
+    "result_score": "rezultat",
+    "game_results_summary": "igralci (končne točke)",
+    "game_date_time": "datum in čas",
+    "new_game": "Nova igra",
+    "game_label": "Igra {pk} ({played_at})"
+  },
+  "models": {
+    "player": {
+      "name": "igralec",
+      "name_plural": "igralci",
+      "player_name": "ime",
+      "country": "država",
+      "ema_number": "EMA številka"
+    },
+    "event": {
+      "name": "dogodek",
+      "name_plural": "dogodki",
+      "event_name": "ime",
+      "date": "datum",
+      "location": "kraj",
+      "visible": "prikaži dogodek",
+      "visible_help": "Viden dogodek je prikazan v seznamu dogodkov na javni strani. Skrit dogodek ni na seznamu, je pa še vedno dostopen prek neposredne povezave.",
+      "players": "igralci",
+      "starting_points": "začetne točke",
+      "starting_points_help": "Točke, s katerimi vsak igralec začne igro.",
+      "return_points": "vračilo",
+      "return_points_help": "Odšteje se od končnih točk. Razlika do začetnih točk (× 4) je oka, ki pripade 1. mestu.",
+      "uma_1": "uma za 1. mesto",
+      "uma_2": "uma za 2. mesto",
+      "uma_3": "uma za 3. mesto",
+      "uma_4": "uma za 4. mesto",
+      "check_points_sum": "preverjaj vsoto točk",
+      "check_points_sum_help": "Vsota končnih točk in pologa v vsaki igri mora biti enaka 4 × začetne točke."
+    },
+    "game": {
+      "name": "igra",
+      "name_plural": "igre",
+      "event": "dogodek",
+      "played_at": "datum in čas",
+      "deposit": "polog",
+      "deposit_help": "Ostanek točk ob koncu igre, ki ni vštet v končne točke igralcev. Riči palčke."
+    },
+    "result": {
+      "name": "rezultat igralca",
+      "name_plural": "rezultati igralcev",
+      "game": "igra",
+      "player": "igralec",
+      "points": "končne točke",
+      "points_help": "Končne točke igralca v igri. Vpiši kot 25000, 45700 itd.",
+      "penalty": "kazni",
+      "penalty_help": "Točke, ki se odštejejo od končnega rezultata igralca. Ne vplivajo na uvrstitev. Vpiši kot 1, 10, 20.",
+      "unique_player": "Ta igralec je v tej igri že vpisan."
+    }
+  },
+  "errors": {
+    "return_points": "Vračilo ne sme biti manjše od začetnih točk.",
+    "uma_sum": "Vsota ume za vsa štiri mesta mora biti 0.",
+    "players_with_games": "Teh igralcev ni mogoče odstraniti, ker že imajo igre na tem dogodku: {names}.",
+    "player_not_registered": "Izbrani igralec ni prijavljen na ta dogodek.",
+    "player_count": "Igra mora imeti natanko {count} igralce.",
+    "duplicate_players": "Vsak igralec je lahko v igri le enkrat (podvojeni: {names}).",
+    "players_not_in_event": "Ti igralci niso prijavljeni na dogodek »{event}«: {names}.",
+    "points_sum": "Vsota končnih točk ({points}) in pologa ({deposit}) je {total}, morala pa bi biti {expected} (4 × {starting_points} začetnih točk). Preverjanje vsote lahko izklopite v nastavitvah dogodka."
   }
 }

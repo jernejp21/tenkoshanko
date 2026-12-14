@@ -32,13 +32,14 @@ ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='').split(',')
 # Application definition
 
 INSTALLED_APPS = [
+    # Before the admin, so that statistika/templates/admin/ overrides the admin templates.
+    'statistika',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'statistika',
 ]
 
 MIDDLEWARE = [

@@ -2,6 +2,7 @@ import datetime
 from fractions import Fraction
 
 from django.test import TestCase
+from django.contrib.auth import get_user_model
 from django.urls import reverse
 from django.utils import translation
 
@@ -133,6 +134,23 @@ class LanguageTests(StatisticsTestCase):
 
         response = self.client.get(reverse('admin:login'), headers=headers)
         self.assertContains(response, '<html lang="sl"')
+
+    def test_admin_in_english(self):
+        user = get_user_model().objects.create_superuser('admin', 'admin@example.com', 'geslo')
+        self.client.force_login(user)
+        with translation.override('en'):
+            url = reverse('admin:statistika_event_change', args=[self.event.pk])
+        self.assertEqual(url, f'/en/admin/statistika/event/{self.event.pk}/change/')
+        response = self.client.get(url)
+        self.assertContains(response, '<html lang="en"')
+        for text in ('Mahjong Statistics', 'Scoring', 'starting points', 'Add game', 'Event games'):
+            self.assertContains(response, text)
+        self.assertContains(response, f'<a href="/admin/statistika/event/{self.event.pk}/change/" lang="sl"')
+
+        response = self.client.post(url, {'name': 'Turnir', 'date': '2025-05-03', 'starting_points': 30000,
+                                          'return_points': 25000, 'uma_1': 0, 'uma_2': 0, 'uma_3': 0,
+                                          'uma_4': 0})
+        self.assertContains(response, 'Return points must not be lower than starting points.')
 
     def test_pages_in_english(self):
         with translation.override('en'):

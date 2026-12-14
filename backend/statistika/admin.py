@@ -12,10 +12,11 @@ from .models import Event, Game, GameResult, Player
 from .scoring import PLAYERS_PER_GAME
 from .stats import score_game
 from .templatetags.statistika_format import format_points, format_score
+from .translations import translate, translate_lazy as T
 
-admin.site.site_header = 'Mahjong statistika'
-admin.site.site_title = 'Mahjong statistika'
-admin.site.index_title = 'Administracija'
+admin.site.site_header = T('admin.site_header')
+admin.site.site_title = T('admin.site_header')
+admin.site.index_title = T('admin.index_title')
 
 
 def requested_event_id(request):
@@ -47,7 +48,7 @@ class EventAdmin(admin.ModelAdmin):
     fieldsets = (
         (None, {'fields': ('name', 'date', 'location', 'visible', 'players')}),
         (
-            'Točkovanje',
+            T('admin.scoring'),
             {
                 'fields': (
                     'starting_points',
@@ -55,12 +56,10 @@ class EventAdmin(admin.ModelAdmin):
                     ('uma_1', 'uma_2', 'uma_3', 'uma_4'),
                     'check_points_sum',
                 ),
-                'description': 'Privzete vrednosti ustrezajo pravilom EMA. Uvrstitev in rezultat '
-                'se izračunata samodejno iz končnih točk; izenačeni igralci si bonuse (umo in oko) '
-                'svojih mest razdelijo, kazni pa se odštejejo od rezultata.',
+                'description': T('admin.scoring_description'),
             },
         ),
-        ('Igre', {'fields': ('games_overview',)}),
+        (T('admin.games'), {'fields': ('games_overview',)}),
     )
     
     def get_form(self, request, obj=None, change=False, **kwargs):
@@ -77,14 +76,14 @@ class EventAdmin(admin.ModelAdmin):
             )
         )
 
-    @admin.display(description='igralci', ordering='player_count')
+    @admin.display(description=T('admin.event_player_count'), ordering='player_count')
     def player_count(self, obj):
         return obj.player_count
 
-    @admin.display(description='igre dogodka')
+    @admin.display(description=T('admin.event_games'))
     def games_overview(self, obj):
         if obj is None or obj.pk is None:
-            return 'Igre lahko dodajate, ko dogodek shranite.'
+            return translate('admin.event_games_unsaved')
         changelist_filter = f'event__id__exact={obj.pk}'
         changelist_url = f'{reverse("admin:statistika_game_changelist")}?{changelist_filter}'
         add_url = '{}?{}'.format(
@@ -92,10 +91,11 @@ class EventAdmin(admin.ModelAdmin):
             urlencode({'event': obj.pk, '_changelist_filters': changelist_filter}),
         )
         return format_html(
-            '<a href="{}">Seznam iger ({})</a> &nbsp;|&nbsp; <a href="{}">Dodaj igro</a>',
+            '<a href="{}">{}</a> &nbsp;|&nbsp; <a href="{}">{}</a>',
             changelist_url,
-            obj.games.count(),
+            translate('admin.event_game_list', {'count': obj.games.count()}),
             add_url,
+            translate('admin.event_add_game'),
         )
 
 
@@ -146,12 +146,12 @@ class GameResultInline(admin.TabularInline):
             }
         return self._scored_results[obj.game_id].get(obj.pk)
 
-    @admin.display(description='uvrstitev')
+    @admin.display(description=T('admin.result_placement'))
     def placement(self, obj):
         scored = self._scored_result(obj)
         return f'{scored.placement}.' if scored else '–'
 
-    @admin.display(description='rezultat')
+    @admin.display(description=T('admin.result_score'))
     def score(self, obj):
         scored = self._scored_result(obj)
         return format_score(scored.score) if scored else '–'
@@ -190,13 +190,13 @@ class GameAdmin(admin.ModelAdmin):
             initial['event'] = event_id
         return initial
 
-    @admin.display(description='igralci (končne točke)')
+    @admin.display(description=T('admin.game_results_summary'))
     def results_summary(self, obj):
         return ', '.join(
             f'{result.player.name} ({format_points(result.points)})' for result in obj.results.all()
         )
         
-    @admin.display(description='datum in čas')
+    @admin.display(description=T('admin.game_date_time'))
     def date_time_string(self, obj):
         str_format = timezone.localtime(obj.played_at).strftime("%Y-%m-%d %H:%M")
         return str_format

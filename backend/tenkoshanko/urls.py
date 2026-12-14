@@ -18,12 +18,11 @@ from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
 from django.urls import include, path
 
-urlpatterns = [
-    path('admin/', admin.site.urls),
-]
+urlpatterns = []
 
-# Public pages: Slovenian (LANGUAGE_CODE) without a prefix, other languages under /<code>/.
+# Slovenian (LANGUAGE_CODE) without a prefix, other languages under /<code>/.
 urlpatterns += i18n_patterns(
+    path('admin/', admin.site.urls),
     path('', include('statistika.urls')),
     prefix_default_language=False,
 )
