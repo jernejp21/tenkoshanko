@@ -14,15 +14,18 @@
       <a href="{% url 'statistika:event_list' %}">{% t "site.events" %}</a>
       <a href="{% url 'admin:index' %}">{% t "site.admin" %}</a>
       {% language_links as languages %}
-      <span class="languages" role="group" aria-label="{% t 'site.language' %}">
+      <div class="languages">
+        <button type="button" class="language-button" aria-label="{% t 'site.language' %}: {{ LANGUAGE_CODE|upper }}">{{ LANGUAGE_CODE|upper }} &#9662;</button>
+        <div class="language-menu">
         {% for language in languages %}
         {% if language.current %}
-        <span class="current" lang="{{ language.code }}" title="{{ language.name }}">{{ language.code|upper }}</span>
+        <span class="current" lang="{{ language.code }}" aria-current="true">{{ language.name }}</span>
         {% else %}
-        <a href="{{ language.url }}" lang="{{ language.code }}" hreflang="{{ language.code }}" title="{{ language.name }}">{{ language.code|upper }}</a>
+        <a href="{{ language.url }}" lang="{{ language.code }}" hreflang="{{ language.code }}">{{ language.name }}</a>
         {% endif %}
         {% endfor %}
-      </span>
+        </div>
+      </div>
     </nav>
   </header>
   <main>
