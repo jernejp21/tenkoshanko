@@ -19,7 +19,7 @@ class Player(models.Model):
         verbose_name_plural = T('models.player.name_plural')
 
     def __str__(self):
-        ret_str = f"ID: {self.pk} | {self.name}"
+        ret_str = f"ID: {self.id} | {self.name}"
         return ret_str
 
 
@@ -64,7 +64,7 @@ class Event(models.Model):
         return self.name
 
     def get_absolute_url(self):
-        return reverse('statistika:event_detail', args=[self.pk])
+        return reverse('statistika:event_detail', args=[self.id])
 
     @property
     def uma(self):
@@ -105,10 +105,10 @@ class Game(models.Model):
         verbose_name_plural = T('models.game.name_plural')
 
     def __str__(self):
-        if self.pk is None:
+        if self.id is None:
             return translate('admin.new_game')
         played_at = date_format(timezone.localtime(self.played_at), 'SHORT_DATETIME_FORMAT')
-        return translate('admin.game_label', {'pk': self.pk, 'played_at': played_at})
+        return translate('admin.game_label', {'pk': self.id, 'played_at': played_at})
 
 
 class GameResult(models.Model):

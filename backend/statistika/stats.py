@@ -95,10 +95,10 @@ def event_players(event):
 
 def event_stats(event) -> list[Standing]:
     """Return the event's stats"""
-    stats_dict ={player.pk:Standing(player) for player in event_players(event)}
+    stats_dict ={player.id: Standing(player) for player in event_players(event)}
     for _game, results in scored_games(event):
         for scored_result in results:
-            standing = stats_dict[scored_result.player.pk ]
+            standing = stats_dict[scored_result.player.id ]
             standing.games += 1
             standing.total += scored_result.score
             standing.max_score = max(scored_result.points, standing.max_score)
@@ -120,7 +120,7 @@ def player_event_games(event, player):
     player_games = []
     running_total = Fraction(0)
     for game, results in scored_games(event, player=player):
-        own = next(result for result in results if result.player.pk == player.pk)
+        own = next(result for result in results if result.player.id == player.id)
         running_total += own.score
         player_games.append(
             PlayerGame(

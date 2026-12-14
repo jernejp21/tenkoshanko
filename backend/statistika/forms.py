@@ -15,7 +15,7 @@ class EventAdminForm(forms.ModelForm):
 
     def clean_players(self):
         players = self.cleaned_data['players']
-        if self.instance.pk is None:
+        if self.instance.id is None:
             return players
         removed_with_games = (
             Player.objects.filter(game_results__game__event=self.instance)
@@ -61,7 +61,7 @@ class GameResultFormSet(BaseInlineFormSet):
         if self.instance.event_id is not None:
             event = self.instance.event
             registered = set(event.players.values_list('pk', flat=True))
-            outsiders = sorted({player.name for player in players if player.pk not in registered})
+            outsiders = sorted({player.name for player in players if player.id not in registered})
             if outsiders:
                 errors.append(
                     translate(

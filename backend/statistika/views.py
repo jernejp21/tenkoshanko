@@ -17,7 +17,7 @@ def ordered_standings(event, type_str):
     played = [standing for standing in stats if standing.games]
 
     def by_name(standing):
-        return (standing.player.name.casefold(), standing.player.pk)
+        return (standing.player.name.casefold(), standing.player.id)
 
     if type_str == 'standings':
         played_sorted_stats = sorted(played,
@@ -59,7 +59,7 @@ def player_detail(request, event_id, player_id):
     context = {
         'event': event,
         'player': player,
-        'standing': next(standing for standing in standings if standing.player.pk == player.pk),
+        'standing': next(standing for standing in standings if standing.player.id == player.id),
         'ranked_count': sum(standing.rank is not None for standing in standings),
         'games': player_event_games(event, player),
     }

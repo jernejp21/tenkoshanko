@@ -82,13 +82,13 @@ class EventAdmin(admin.ModelAdmin):
 
     @admin.display(description=T('admin.event_games'))
     def games_overview(self, obj):
-        if obj is None or obj.pk is None:
+        if obj is None or obj.id is None:
             return translate('admin.event_games_unsaved')
-        changelist_filter = f'event__id__exact={obj.pk}'
+        changelist_filter = f'event__id__exact={obj.id}'
         changelist_url = f'{reverse("admin:statistika_game_changelist")}?{changelist_filter}'
         add_url = '{}?{}'.format(
             reverse('admin:statistika_game_add'),
-            urlencode({'event': obj.pk, '_changelist_filters': changelist_filter}),
+            urlencode({'event': obj.id, '_changelist_filters': changelist_filter}),
         )
         return format_html(
             '<a href="{}">{}</a> &nbsp;|&nbsp; <a href="{}">{}</a>',
@@ -137,14 +137,14 @@ class GameResultInline(admin.TabularInline):
         return formfield
 
     def _scored_result(self, obj):
-        if obj is None or obj.pk is None:
+        if obj is None or obj.id is None:
             return None
         if obj.game_id not in self._scored_results:
             game = Game.objects.select_related('event').get(pk=obj.game_id)
             self._scored_results[obj.game_id] = {
-                scored.result.pk: scored for scored in score_game(game, game.event.scoring_rules)
+                scored.result.id: scored for scored in score_game(game, game.event.scoring_rules)
             }
-        return self._scored_results[obj.game_id].get(obj.pk)
+        return self._scored_results[obj.game_id].get(obj.id)
 
     @admin.display(description=T('admin.result_placement'))
     def placement(self, obj):
