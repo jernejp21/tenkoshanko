@@ -117,6 +117,7 @@ LANGUAGE_CODE = 'sl'
 LANGUAGES = [
     ('sl', 'Slovenščina'),
     ('en', 'English'),
+    ('ja', '日本語'),
 ]
 
 TIME_ZONE = 'Europe/Ljubljana'

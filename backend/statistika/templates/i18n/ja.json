@@ -1,0 +1,138 @@
+{
+  "site": {
+    "name": "麻雀統計",
+    "events": "イベント",
+    "admin": "管理",
+    "language": "言語"
+  },
+  "format": {
+    "date": "Y年n月j日",
+    "datetime": "Y年n月j日 H:i",
+    "ordinal": "{number}位"
+  },
+  "common": {
+    "rank": "順位",
+    "score": "ポイント",
+    "points": "スコア",
+    "games": "対局数",
+    "average_placement": "平均着順"
+  },
+  "event_list": {
+    "event": "イベント",
+    "date": "日付",
+    "location": "場所",
+    "players": "プレイヤー",
+    "empty": "イベントはまだありません。"
+  },
+  "event_detail": {
+    "player_count": "プレイヤー数: {count}",
+    "edit_in_admin": "管理画面で編集",
+    "standings": "順位表",
+    "player": "プレイヤー",
+    "country": "国",
+    "ema_number": "EMA番号",
+    "place_1": "1着",
+    "place_2": "2着",
+    "place_3": "3着",
+    "place_4": "4着",
+    "no_players": "このイベントにはまだプレイヤーが登録されていません。",
+    "top_score": "最高スコア",
+    "last_place_evasion": "4着回避率",
+    "rules": {
+      "title": "得点ルール",
+      "points": "開始点: {starting_points}、返し点: {return_points}。",
+      "points_with_oka": "開始点: {starting_points}、返し点: {return_points}、オカ: {oka}（1位に付与）。",
+      "uma": "ウマ:",
+      "formula": "対局スコア = (最終点 - 返し点) / 1000 - 罰符 + ウマ。",
+      "formula_with_oka": "対局スコア = (最終点 - 返し点) / 1000 - 罰符 + ウマ + オカ。",
+      "ties": "同点のプレイヤーは上位の順位を共有し、該当する順位のボーナスを均等に分け合います。",
+      "penalties": "罰符は着順に影響しません。"
+    }
+  },
+  "player_detail": {
+    "rank_of": "{count}人中{rank}位",
+    "placement_counts": "1着 / 2着 / 3着 / 4着",
+    "date_time": "日時",
+    "placement": "着順",
+    "penalties": "罰符",
+    "running_total": "合計",
+    "opponents": "対戦相手（着順ポイント）",
+    "no_games": "このプレイヤーはこのイベントでまだ対局していません。"
+  },
+  "admin": {
+    "site_header": "麻雀統計",
+    "index_title": "管理",
+    "scoring": "得点計算",
+    "scoring_description": "初期値はEMAルールに従っています。着順とスコアは最終点から自動的に計算されます。同点のプレイヤーは該当する順位のボーナス（ウマとオカ）を分け合い、罰符はスコアから差し引かれます。",
+    "games": "対局",
+    "event_player_count": "プレイヤー",
+    "event_games": "イベントの対局",
+    "event_games_unsaved": "イベントを保存すると対局を追加できます。",
+    "event_game_list": "対局一覧（{count}）",
+    "event_add_game": "対局を追加",
+    "result_placement": "着順",
+    "result_score": "ポイント",
+    "game_results_summary": "プレイヤー（最終点）",
+    "game_date_time": "日時",
+    "new_game": "新しい対局",
+    "game_label": "対局 {pk}（{played_at}）"
+  },
+  "models": {
+    "player": {
+      "name": "プレイヤー",
+      "name_plural": "プレイヤー",
+      "player_name": "名前",
+      "country": "国",
+      "ema_number": "EMA番号"
+    },
+    "event": {
+      "name": "イベント",
+      "name_plural": "イベント",
+      "event_name": "名前",
+      "date": "日付",
+      "location": "場所",
+      "visible": "イベントを表示",
+      "visible_help": "表示設定のイベントは公開ページに一覧表示されます。非表示のイベントは一覧に表示されませんが、直接リンクからはアクセスできます。",
+      "players": "プレイヤー",
+      "starting_points": "開始点",
+      "starting_points_help": "各プレイヤーが対局開始時に持つ点数。",
+      "return_points": "返し点",
+      "return_points_help": "最終点から差し引かれる点数。開始点との差（× 4）がオカで、1位に与えられます。",
+      "uma_1": "1位のウマ",
+      "uma_2": "2位のウマ",
+      "uma_3": "3位のウマ",
+      "uma_4": "4位のウマ",
+      "check_points_sum": "点数の合計を検証",
+      "check_points_sum_help": "各対局で、最終点と供託の合計が開始点 × 4と一致している必要があります。"
+    },
+    "game": {
+      "name": "対局",
+      "name_plural": "対局",
+      "event": "イベント",
+      "played_at": "日時",
+      "deposit": "供託",
+      "deposit_help": "対局終了時に残っている、プレイヤーの最終点に含まれない点数（リーチ棒）。"
+    },
+    "result": {
+      "name": "プレイヤーの成績",
+      "name_plural": "プレイヤーの成績",
+      "game": "対局",
+      "player": "プレイヤー",
+      "points": "最終点",
+      "points_help": "対局でのプレイヤーの最終点。25000、45700のように入力してください。",
+      "penalty": "罰符",
+      "penalty_help": "プレイヤーの最終スコアから差し引かれる点数。着順には影響しません。1、10、20のように入力してください。",
+      "unique_player": "このプレイヤーはすでにこの対局に登録されています。"
+    }
+  },
+  "errors": {
+    "return_points": "返し点は開始点より低くできません。",
+    "uma_sum": "4つの順位のウマの合計は0でなければなりません。",
+    "players_with_games": "次のプレイヤーはこのイベントですでに対局があるため、削除できません: {names}。",
+    "player_not_registered": "選択したプレイヤーはこのイベントに登録されていません。",
+    "player_count": "対局にはちょうど{count}人のプレイヤーが必要です。",
+    "duplicate_players": "同じプレイヤーを1つの対局に複数回登録することはできません（重複: {names}）。",
+    "players_not_in_event": "次のプレイヤーはイベント「{event}」に登録されていません: {names}。",
+    "points_sum": "最終点（{points}）と供託（{deposit}）の合計は{total}ですが、{expected}（4 × 開始点{starting_points}）である必要があります。イベント設定で合計の検証をオフにできます。"
+  }
+}
