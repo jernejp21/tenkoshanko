@@ -12,6 +12,7 @@ from pathlib import Path
 
 from django.conf import settings
 from django.utils import translation
+from django.utils.functional import lazy
 
 I18N_DIR = Path(__file__).parent / 'templates' / 'i18n'
 PLACEHOLDER = re.compile(r'\{(\w+)\}')
@@ -52,6 +53,10 @@ def translate(key, values=None, language=None):
             lambda match: str(values[match[1]]) if match[1] in values else match[0], text
         )
     return text
+
+
+# For texts defined at import time (model fields, admin titles); resolved when displayed.
+translate_lazy = lazy(translate, str)
 
 
 def clear_on_change(sender, file_path, **kwargs):

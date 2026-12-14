@@ -5,6 +5,7 @@ from django.forms.models import BaseInlineFormSet
 from .models import Event, Player
 from .scoring import PLAYERS_PER_GAME
 from .templatetags.statistika_format import format_points
+from .translations import translate
 
 
 class EventAdminForm(forms.ModelForm):
@@ -24,8 +25,7 @@ class EventAdminForm(forms.ModelForm):
         names = sorted(player.name for player in removed_with_games)
         if names:
             raise ValidationError(
-                'Teh igralcev ni mogoče odstraniti, ker že imajo igre na tem dogodku: %(names)s.',
-                params={'names': ', '.join(names)},
+                translate('errors.players_with_games', {'names': ', '.join(names)})
             )
         return players
 
@@ -39,9 +39,7 @@ class GameResultFormSet(BaseInlineFormSet):
         if self.event_id is not None and 'player' in form.fields:
             player_field = form.fields['player']
             player_field.queryset = player_field.queryset.filter(events=self.event_id)
-            player_field.error_messages['invalid_choice'] = (
-                'Izbrani igralec ni prijavljen na ta dogodek.'
-            )
+            player_field.error_messages['invalid_choice'] = translate('errors.player_not_registered')
 
     def clean(self):
         if any(self.errors):
@@ -53,24 +51,23 @@ class GameResultFormSet(BaseInlineFormSet):
             if form.cleaned_data and not self._should_delete_form(form)
         ]
         if len(rows) != PLAYERS_PER_GAME:
-            raise ValidationError(f'Igra mora imeti natanko {PLAYERS_PER_GAME} igralce.')
+            raise ValidationError(translate('errors.player_count', {'count': PLAYERS_PER_GAME}))
 
         errors = []
         players = [row['player'] for row in rows]
         duplicates = sorted({player.name for player in players if players.count(player) > 1})
         if duplicates:
-            errors.append(
-                'Vsak igralec je lahko v igri le enkrat (podvojeni: '
-                + ', '.join(duplicates)
-                + ').'
-            )
+            errors.append(translate('errors.duplicate_players', {'names': ', '.join(duplicates)}))
         if self.instance.event_id is not None:
             event = self.instance.event
             registered = set(event.players.values_list('pk', flat=True))
             outsiders = sorted({player.name for player in players if player.pk not in registered})
             if outsiders:
                 errors.append(
-                    f'Ti igralci niso prijavljeni na dogodek »{event}«: {", ".join(outsiders)}.'
+                    translate(
+                        'errors.players_not_in_event',
+                        {'event': event, 'names': ', '.join(outsiders)},
+                    )
                 )
             rules = event.scoring_rules
             points_total = sum(row['points'] for row in rows)
@@ -78,11 +75,16 @@ class GameResultFormSet(BaseInlineFormSet):
             total = points_total + deposit
             if event.check_points_sum and total != rules.expected_points_sum:
                 errors.append(
-                    f'Vsota končnih točk ({format_points(points_total)}) in pologa '
-                    f'({format_points(deposit)}) je {format_points(total)}, morala pa bi biti '
-                    f'{format_points(rules.expected_points_sum)} '
-                    f'(4 × {format_points(rules.starting_points)} začetnih točk). '
-                    'Preverjanje vsote lahko izklopite v nastavitvah dogodka.'
+                    translate(
+                        'errors.points_sum',
+                        {
+                            'points': format_points(points_total),
+                            'deposit': format_points(deposit),
+                            'total': format_points(total),
+                            'expected': format_points(rules.expected_points_sum),
+                            'starting_points': format_points(rules.starting_points),
+                        },
+                    )
                 )
         if errors:
             raise ValidationError(errors)

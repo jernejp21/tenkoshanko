@@ -5,17 +5,18 @@ from django.utils import timezone
 from django.utils.formats import date_format
 
 from .scoring import EMA_RETURN_POINTS, EMA_STARTING_POINTS, EMA_UMA, ScoringRules
+from .translations import translate, translate_lazy as T
 
 
 class Player(models.Model):
-    name = models.CharField('ime', max_length=100)
-    country = models.CharField('država', max_length=100)
-    ema_number = models.CharField('EMA številka', max_length=8, blank=True, null=True)
+    name = models.CharField(T('models.player.player_name'), max_length=100)
+    country = models.CharField(T('models.player.country'), max_length=100)
+    ema_number = models.CharField(T('models.player.ema_number'), max_length=8, blank=True, null=True)
 
     class Meta:
         ordering = ['id']
-        verbose_name = 'igralec'
-        verbose_name_plural = 'igralci'
+        verbose_name = T('models.player.name')
+        verbose_name_plural = T('models.player.name_plural')
 
     def __str__(self):
         ret_str = f"ID: {self.pk} | {self.name}"
@@ -23,43 +24,41 @@ class Player(models.Model):
 
 
 class Event(models.Model):
-    name = models.CharField('ime', max_length=200)
-    date = models.DateField('datum')
-    location = models.CharField('kraj', max_length=200, blank=True)
+    name = models.CharField(T('models.event.event_name'), max_length=200)
+    date = models.DateField(T('models.event.date'))
+    location = models.CharField(T('models.event.location'), max_length=200, blank=True)
     visible = models.BooleanField(
-        'prikaži dogodek',
+        T('models.event.visible'),
         default=True,
-        help_text='Viden dogodek je prikazan v seznamu dogodkov na javni strani. Skrit dogodek ni '
-        'na seznamu, je pa še vedno dostopen prek neposredne povezave.',
+        help_text=T('models.event.visible_help'),
     )
     players = models.ManyToManyField(
-        Player, related_name='events', blank=True, verbose_name='igralci'
+        Player, related_name='events', blank=True, verbose_name=T('models.event.players')
     )
     starting_points = models.PositiveIntegerField(
-        'začetne točke',
+        T('models.event.starting_points'),
         default=EMA_STARTING_POINTS,
-        help_text='Točke, s katerimi vsak igralec začne igro.',
+        help_text=T('models.event.starting_points_help'),
     )
     return_points = models.PositiveIntegerField(
-        'vračilo',
+        T('models.event.return_points'),
         default=EMA_RETURN_POINTS,
-        help_text='Odšteje se od končnih točk. Razlika do začetnih točk (× 4) je oka, '
-        'ki pripade 1. mestu.',
+        help_text=T('models.event.return_points_help'),
     )
-    uma_1 = models.IntegerField('uma za 1. mesto', default=EMA_UMA[0])
-    uma_2 = models.IntegerField('uma za 2. mesto', default=EMA_UMA[1])
-    uma_3 = models.IntegerField('uma za 3. mesto', default=EMA_UMA[2])
-    uma_4 = models.IntegerField('uma za 4. mesto', default=EMA_UMA[3])
+    uma_1 = models.IntegerField(T('models.event.uma_1'), default=EMA_UMA[0])
+    uma_2 = models.IntegerField(T('models.event.uma_2'), default=EMA_UMA[1])
+    uma_3 = models.IntegerField(T('models.event.uma_3'), default=EMA_UMA[2])
+    uma_4 = models.IntegerField(T('models.event.uma_4'), default=EMA_UMA[3])
     check_points_sum = models.BooleanField(
-        'preverjaj vsoto točk',
+        T('models.event.check_points_sum'),
         default=True,
-        help_text='Vsota končnih točk in pologa v vsaki igri mora biti enaka 4 × začetne točke.',
+        help_text=T('models.event.check_points_sum_help'),
     )
 
     class Meta:
         ordering = ['-date', 'name']
-        verbose_name = 'dogodek'
-        verbose_name_plural = 'dogodki'
+        verbose_name = T('models.event.name')
+        verbose_name_plural = T('models.event.name_plural')
 
     def __str__(self):
         return self.name
@@ -82,60 +81,64 @@ class Event(models.Model):
             and self.return_points is not None
             and self.return_points < self.starting_points
         ):
-            errors['return_points'] = 'Vračilo ne sme biti manjše od začetnih točk.'
+            errors['return_points'] = translate('errors.return_points')
         if None not in self.uma and sum(self.uma) != 0:
-            errors[NON_FIELD_ERRORS] = 'Vsota ume za vsa štiri mesta mora biti 0.'
+            errors[NON_FIELD_ERRORS] = translate('errors.uma_sum')
         if errors:
             raise ValidationError(errors)
 
 
 class Game(models.Model):
     event = models.ForeignKey(
-        Event, on_delete=models.CASCADE, related_name='games', verbose_name='dogodek'
+        Event, on_delete=models.CASCADE, related_name='games', verbose_name=T('models.game.event')
     )
-    played_at = models.DateTimeField('datum in čas', default=timezone.now)
+    played_at = models.DateTimeField(T('models.game.played_at'), default=timezone.now)
     deposit = models.PositiveIntegerField(
-        'polog',
+        T('models.game.deposit'),
         default=0,
-        help_text='Ostanek točk ob koncu igre, ki ni vštet v končne točke igralcev. Riči palčke.',
+        help_text=T('models.game.deposit_help'),
     )
 
     class Meta:
         ordering = ['pk']
-        verbose_name = 'igra'
-        verbose_name_plural = 'igre'
+        verbose_name = T('models.game.name')
+        verbose_name_plural = T('models.game.name_plural')
 
     def __str__(self):
         if self.pk is None:
-            return 'Nova igra'
+            return translate('admin.new_game')
         played_at = date_format(timezone.localtime(self.played_at), 'SHORT_DATETIME_FORMAT')
-        return f'Igra {self.pk} ({played_at})'
+        return translate('admin.game_label', {'pk': self.pk, 'played_at': played_at})
 
 
 class GameResult(models.Model):
     game = models.ForeignKey(
-        Game, on_delete=models.CASCADE, related_name='results', verbose_name='igra'
+        Game, on_delete=models.CASCADE, related_name='results', verbose_name=T('models.result.game')
     )
     player = models.ForeignKey(
-        Player, on_delete=models.PROTECT, related_name='game_results', verbose_name='igralec'
+        Player,
+        on_delete=models.PROTECT,
+        related_name='game_results',
+        verbose_name=T('models.result.player'),
     )
-    points = models.IntegerField('končne točke',
-                                 help_text='Končne točke igralca v igri. Vpiši kot 25000, 45700 itd.')
+    points = models.IntegerField(
+        T('models.result.points'), help_text=T('models.result.points_help')
+    )
     penalty = models.PositiveIntegerField(
-        'kazni',
+        T('models.result.penalty'),
         default=0,
-        help_text='Točke, ki se odštejejo od končnega rezultata igralca. Ne vplivajo na uvrstitev. Vpiši kot 1, 10, 20.',
+        help_text=T('models.result.penalty_help'),
     )
 
     class Meta:
         ordering = ['-points', 'pk']
-        verbose_name = 'rezultat igralca'
-        verbose_name_plural = 'rezultati igralcev'
+        verbose_name = T('models.result.name')
+        verbose_name_plural = T('models.result.name_plural')
         constraints = [
             models.UniqueConstraint(
                 fields=['game', 'player'],
                 name='unique_player_per_game',
-                violation_error_message='Ta igralec je v tej igri že vpisan.',
+                violation_error_message=T('models.result.unique_player'),
             ),
         ]
 

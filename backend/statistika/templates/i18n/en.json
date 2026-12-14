@@ -58,5 +58,81 @@
     "running_total": "Total",
     "opponents": "Opponents (placement points)",
     "no_games": "The player has not played any games at this event yet."
+  },
+  "admin": {
+    "site_header": "Mahjong Statistics",
+    "index_title": "Administration",
+    "scoring": "Scoring",
+    "scoring_description": "The defaults follow the EMA rules. Placement and score are calculated automatically from the final points; tied players share the bonuses (uma and oka) of their places, and penalties are subtracted from the score.",
+    "games": "Games",
+    "event_player_count": "players",
+    "event_games": "event games",
+    "event_games_unsaved": "You can add games once the event is saved.",
+    "event_game_list": "List of games ({count})",
+    "event_add_game": "Add game",
+    "result_placement": "placement",
+    "result_score": "score",
+    "game_results_summary": "players (final points)",
+    "game_date_time": "date and time",
+    "new_game": "New game",
+    "game_label": "Game {pk} ({played_at})"
+  },
+  "models": {
+    "player": {
+      "name": "player",
+      "name_plural": "players",
+      "player_name": "name",
+      "country": "country",
+      "ema_number": "EMA number"
+    },
+    "event": {
+      "name": "event",
+      "name_plural": "events",
+      "event_name": "name",
+      "date": "date",
+      "location": "location",
+      "visible": "show event",
+      "visible_help": "A visible event is listed on the public page. A hidden event is not listed, but is still reachable through a direct link.",
+      "players": "players",
+      "starting_points": "starting points",
+      "starting_points_help": "Points each player starts the game with.",
+      "return_points": "return points",
+      "return_points_help": "Subtracted from the final points. The difference to the starting points (× 4) is the oka, which goes to 1st place.",
+      "uma_1": "uma for 1st place",
+      "uma_2": "uma for 2nd place",
+      "uma_3": "uma for 3rd place",
+      "uma_4": "uma for 4th place",
+      "check_points_sum": "check points total",
+      "check_points_sum_help": "The sum of final points and deposit in every game must equal 4 × starting points."
+    },
+    "game": {
+      "name": "game",
+      "name_plural": "games",
+      "event": "event",
+      "played_at": "date and time",
+      "deposit": "deposit",
+      "deposit_help": "Points left at the end of the game that are not part of the players' final points (riichi sticks)."
+    },
+    "result": {
+      "name": "player result",
+      "name_plural": "player results",
+      "game": "game",
+      "player": "player",
+      "points": "final points",
+      "points_help": "The player's final points in the game. Enter as 25000, 45700, etc.",
+      "penalty": "penalties",
+      "penalty_help": "Points subtracted from the player's final score. They do not affect placement. Enter as 1, 10, 20.",
+      "unique_player": "This player is already entered in this game."
+    }
+  },
+  "errors": {
+    "return_points": "Return points must not be lower than starting points.",
+    "uma_sum": "The uma for all four places must add up to 0.",
+    "players_with_games": "These players cannot be removed because they already have games at this event: {names}.",
+    "player_not_registered": "The selected player is not registered for this event.",
+    "player_count": "A game must have exactly {count} players.",
+    "duplicate_players": "Each player can appear in a game only once (duplicates: {names}).",
+    "players_not_in_event": "These players are not registered for the event \"{event}\": {names}.",
+    "points_sum": "The sum of final points ({points}) and deposit ({deposit}) is {total}, but it should be {expected} (4 × {starting_points} starting points). You can turn off the sum check in the event settings."
   }
 }

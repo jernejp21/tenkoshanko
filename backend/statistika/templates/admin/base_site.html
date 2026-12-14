@@ -1,0 +1,15 @@
+{% extends "admin/base_site.html" %}
+{% load statistika_i18n %}
+
+{% block nav-global %}
+{% language_links as languages %}
+<div class="language-links" style="margin-left: auto; padding: 0 20px; align-self: center;">
+  {% for language in languages %}
+  {% if language.current %}
+  <strong lang="{{ language.code }}" title="{{ language.name }}">{{ language.code|upper }}</strong>
+  {% else %}
+  <a href="{{ language.url }}" lang="{{ language.code }}" hreflang="{{ language.code }}" title="{{ language.name }}">{{ language.code|upper }}</a>
+  {% endif %}
+  {% endfor %}
+</div>
+{% endblock %}
