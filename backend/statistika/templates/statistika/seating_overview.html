@@ -15,7 +15,7 @@
       <table>
         <thead>
           <tr>
-            <th>{% t "seating_overview.table_header" %}</th>
+            <th style="text-align:center;">{% t "seating_overview.table_header" %}</th>
             <th>{% t "event_list.players" %}</th>
             <th></th>
             <th></th>
@@ -25,7 +25,7 @@
         <tbody>
           {% for players in tables %}
           <tr>
-            <th scope="row">{% t "seating_overview.table" number=forloop.counter %}</th>
+            <th scope="row" style="text-align:center;">{{ forloop.counter }}</th>
             <td><span class="ton">東</span> {{ players.0 }}</td>
             <td><span class="nan">南</span> {{ players.1 }}</td>
             <td><span class="sha">西</span> {{ players.2 }}</td>

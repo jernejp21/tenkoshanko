@@ -88,8 +88,6 @@ class PublicViewsTests(StatisticsTestCase):
         self.assertEqual(response.status_code, 200)
         content = response.content.decode()
         self.assertEqual(content.count('<div class="seating-game">'), 2)
-        self.assertEqual(content.count('Miza 1'), 2)
-        self.assertEqual(content.count('Miza 2'), 1)
         self.assertEqual('<td><span class="ton">東</span> Ana</td>' in content, True)
         self.assertEqual('<td><span class="nan">南</span> Bojan</td>' in content, True)
         self.assertEqual('<td><span class="nan">北</span> Cene</td>' in content, False)

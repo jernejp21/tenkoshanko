@@ -28,7 +28,6 @@
   "seating_overview": {
     "game": "Igra {number}",
     "table_header": "Miza",
-    "table": "Miza {number}",
     "empty": "Za to igro ni razporejenih miz."
   },
   "event_detail": {

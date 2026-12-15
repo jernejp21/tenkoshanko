@@ -28,7 +28,6 @@
   "seating_overview": {
     "game": "Game {number}",
     "table_header": "Table",
-    "table": "Table {number}",
     "empty": "There are no tables for this game."
   },
   "event_detail": {

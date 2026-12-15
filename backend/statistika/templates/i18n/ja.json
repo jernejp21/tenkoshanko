@@ -28,7 +28,6 @@
   "seating_overview": {
     "game": "対局 {number}",
     "table_header": "雀卓",
-    "table": "雀卓 {number}",
     "empty": "この対局にはまだ雀卓がありません。"
   },
   "event_detail": {
