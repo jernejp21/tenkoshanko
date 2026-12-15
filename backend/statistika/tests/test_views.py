@@ -90,8 +90,9 @@ class PublicViewsTests(StatisticsTestCase):
         self.assertEqual(content.count('<div class="seating-game">'), 2)
         self.assertEqual(content.count('Miza 1'), 2)
         self.assertEqual(content.count('Miza 2'), 1)
-        self.assertLess(content.index('Ana, Bojan'), content.index('Cene, Darja'))
-        self.assertLess(content.index('Cene, Darja'), content.index('Eva'))
+        self.assertEqual('<td><span class="ton">東</span> Ana</td>' in content, True)
+        self.assertEqual('<td><span class="nan">南</span> Bojan</td>' in content, True)
+        self.assertEqual('<td><span class="nan">北</span> Cene</td>' in content, False)
         self.assertIn('Igra 1', content)
         self.assertIn('Igra 2', content)
 
