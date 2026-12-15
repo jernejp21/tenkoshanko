@@ -20,7 +20,7 @@
       <tr>
         <td><a href="{{ event.get_absolute_url }}">{{ event.name }}</a></td>
         <td>{{ event.date|date:date_format }}</td>
-        <td>{{ event.location|default:"–" }}</td>
+        <td>{{ event.location|default:"-" }}</td>
         <td class="num">{{ event.player_count }}</td>
       </tr>
       {% endfor %}

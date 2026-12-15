@@ -2,6 +2,10 @@
 {% load statistika_i18n %}
 
 {% block content %}
+<p class="breadcrumbs">
+  <a href="{% url 'statistika:event_list' %}">{% t "site.events" %}</a> >
+  <a href="{{ event.get_absolute_url }}">{{ event.name }}</a> > {% t "site.seating" %}
+</p>
 <h1>{% t "site.seating" %}</h1>
 {% if event %}
   {% for game_number, tables in seating_overview.items %}

@@ -1,7 +1,7 @@
 {% extends "statistika/base.html" %}
 {% load statistika_format statistika_i18n %}
 
-{% block title %}{{ event.name }} – {% t "site.name" %}{% endblock %}
+{% block title %}{{ event.name }} - {% t "site.name" %}{% endblock %}
 
 {% block content %}
 {% t "format.date" as date_format %}
@@ -42,8 +42,8 @@
         <td class="num">{% if standing.rank %}{% t "format.ordinal" number=standing.rank %}{% else %}-{% endif %}</td>
         <td><a href="{% url 'statistika:player_detail' event.id standing.player.id %}">{{ standing.player.name }}</a></td>
         <td>{{ standing.player.country }}</td>
-        <td class="{{ standing.total|score_class }}">{% if standing.games %}{{ standing.total|format_score }}{% else %}–{% endif %}</td>
-        <td>{% if standing.player.ema_number %}{{ standing.player.ema_number }}{% else %}–{% endif %}</td>
+        <td class="{{ standing.total|score_class }}">{% if standing.games %}{{ standing.total|format_score }}{% else %}-{% endif %}</td>
+        <td>{% if standing.player.ema_number %}{{ standing.player.ema_number }}{% else %}-{% endif %}</td>
         <td class="num">{{ standing.games }}</td>
         <td class="num">{{ standing.average_placement|floatformat:2|default:"-" }}</td>
         {% for count in standing.placement_counts %}<td class="num">{{ count }}</td>{% endfor %}

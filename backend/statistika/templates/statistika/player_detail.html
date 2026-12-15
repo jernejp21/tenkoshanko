@@ -1,14 +1,14 @@
 {% extends "statistika/base.html" %}
 {% load statistika_format statistika_i18n %}
 
-{% block title %}{{ player.name }} – {{ event.name }} – {% t "site.name" %}{% endblock %}
+{% block title %}{{ player.name }} - {{ event.name }} - {% t "site.name" %}{% endblock %}
 
 {% block content %}
 {% t "format.date" as date_format %}
 {% t "format.datetime" as datetime_format %}
 <p class="breadcrumbs">
   <a href="{% url 'statistika:event_list' %}">{% t "site.events" %}</a> ›
-  <a href="{{ event.get_absolute_url }}">{{ event.name }}</a> › {{ player.name }}
+  <a href="{{ event.get_absolute_url }}">{{ event.name }}</a> > {{ player.name }}
 </p>
 <h1>{{ player.name }}</h1>
 <p class="meta">{{ event.name }} · {{ event.date|date:date_format }}</p>
@@ -16,11 +16,11 @@
 <dl class="summary">
   <div>
     <dt>{% t "common.rank" %}</dt>
-    <dd>{% if standing.rank %}{% t "player_detail.rank_of" rank=standing.rank count=ranked_count %}{% else %}–{% endif %}</dd>
+    <dd>{% if standing.rank %}{% t "player_detail.rank_of" rank=standing.rank count=ranked_count %}{% else %}-{% endif %}</dd>
   </div>
   <div>
     <dt>{% t "common.score" %}</dt>
-    <dd class="{{ standing.total|score_class }}">{% if standing.games %}{{ standing.total|format_score }}{% else %}–{% endif %}</dd>
+    <dd class="{{ standing.total|score_class }}">{% if standing.games %}{{ standing.total|format_score }}{% else %}-{% endif %}</dd>
   </div>
   <div>
     <dt>{% t "common.games" %}</dt>
@@ -28,7 +28,7 @@
   </div>
   <div>
     <dt>{% t "common.average_placement" %}</dt>
-    <dd>{{ standing.average_placement|floatformat:2|default:"–" }}</dd>
+    <dd>{{ standing.average_placement|floatformat:2|default:"-" }}</dd>
   </div>
   <div>
     <dt>{% t "player_detail.placement_counts" %}</dt>
@@ -59,7 +59,7 @@
         <td>{{ row.game.played_at|date:datetime_format }}</td>
         <td class="num">{% t "format.ordinal" number=row.placement %}</td>
         <td class="num">{{ row.points|format_points }}</td>
-        <td class="num">{% if row.penalty %}{{ row.penalty|format_points }}{% else %}–{% endif %}</td>
+        <td class="num">{% if row.penalty %}{{ row.penalty|format_points }}{% else %}-{% endif %}</td>
         <td class="num {{ row.score|score_class }}">{{ row.score|format_score }}</td>
         <td class="num {{ row.running_total|score_class }}">{{ row.running_total|format_score }}</td>
         <td class="wrap">
