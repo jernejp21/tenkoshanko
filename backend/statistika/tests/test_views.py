@@ -75,6 +75,26 @@ class PublicViewsTests(StatisticsTestCase):
         for text in ('+ 21,1', '+ 9,0', '+ 2,4', '▲ 32,5', '1,50', 'Eva'):
             self.assertContains(response, text)
 
+    def test_seating_overview_groups_tables_by_game_and_preserves_order(self):
+        self.event.seating_overview = (
+            f'{self.ana.pk}-{self.bojan.pk}\n'
+            f'{self.cene.pk}-{self.darja.pk}\n\n'
+            f'{self.eva.pk}'
+        )
+        self.event.save(update_fields=['seating_overview'])
+
+        response = self.client.get(reverse('statistika:seating_overview', args=[self.event.pk]))
+
+        self.assertEqual(response.status_code, 200)
+        content = response.content.decode()
+        self.assertEqual(content.count('<div class="seating-game">'), 2)
+        self.assertEqual(content.count('Miza 1'), 2)
+        self.assertEqual(content.count('Miza 2'), 1)
+        self.assertLess(content.index('Ana, Bojan'), content.index('Cene, Darja'))
+        self.assertLess(content.index('Cene, Darja'), content.index('Eva'))
+        self.assertIn('Igra 1', content)
+        self.assertIn('Igra 2', content)
+
     def test_player_detail(self):
         url = reverse('statistika:player_detail', args=[self.event.pk, self.ana.pk])
         response = self.client.get(url)

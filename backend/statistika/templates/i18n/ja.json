@@ -3,7 +3,8 @@
     "name": "麻雀統計",
     "events": "イベント",
     "admin": "管理",
-    "language": "言語"
+    "language": "言語",
+    "seating": "席順"
   },
   "format": {
     "date": "Y年n月j日",
@@ -23,6 +24,12 @@
     "location": "場所",
     "players": "プレイヤー",
     "empty": "イベントはまだありません。"
+  },
+  "seating_overview": {
+    "game": "対局 {number}",
+    "table_header": "雀卓",
+    "table": "雀卓 {number}",
+    "empty": "この対局にはまだ雀卓がありません。"
   },
   "event_detail": {
     "player_count": "プレイヤー数: {count}",
@@ -75,7 +82,8 @@
     "game_results_summary": "プレイヤー（最終点）",
     "game_date_time": "日時",
     "new_game": "新しい対局",
-    "game_label": "対局 {pk}（{played_at}）"
+    "game_label": "対局 {pk}（{played_at}）",
+    "seating": "席順"
   },
   "models": {
     "player": {
@@ -103,7 +111,9 @@
       "uma_3": "3位のウマ",
       "uma_4": "4位のウマ",
       "check_points_sum": "点数の合計を検証",
-      "check_points_sum_help": "各対局で、最終点と供託の合計が開始点 × 4と一致している必要があります。"
+      "check_points_sum_help": "各対局で、最終点と供託の合計が開始点 × 4と一致している必要があります。",
+      "seating_overview": "卓ごとの席順",
+      "seating_overview_help": "1-2-3-4の形式で席順を入力してください。同時に行われる卓は複数行で入力してください。1つの対局と次の対局の間は空行を入れてください。"
     },
     "game": {
       "name": "対局",

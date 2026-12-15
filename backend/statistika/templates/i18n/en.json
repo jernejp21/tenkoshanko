@@ -3,7 +3,8 @@
     "name": "Mahjong Statistics",
     "events": "Events",
     "admin": "Administration",
-    "language": "Language"
+    "language": "Language",
+    "seating": "Seating"
   },
   "format": {
     "date": "Y-m-d",
@@ -23,6 +24,12 @@
     "location": "Location",
     "players": "Players",
     "empty": "There are no events yet."
+  },
+  "seating_overview": {
+    "game": "Game {number}",
+    "table_header": "Table",
+    "table": "Table {number}",
+    "empty": "There are no tables for this game."
   },
   "event_detail": {
     "player_count": "players: {count}",
@@ -75,7 +82,8 @@
     "game_results_summary": "players (final points)",
     "game_date_time": "date and time",
     "new_game": "New game",
-    "game_label": "Game {pk} ({played_at})"
+    "game_label": "Game {pk} ({played_at})",
+    "seating": "Seating order"
   },
   "models": {
     "player": {
@@ -103,7 +111,9 @@
       "uma_3": "uma for 3rd place",
       "uma_4": "uma for 4th place",
       "check_points_sum": "check points total",
-      "check_points_sum_help": "The sum of final points and deposit in every game must equal 4 × starting points."
+      "check_points_sum_help": "The sum of final points and deposit in every game must equal 4 × starting points.",
+      "seating_overview": "seating order by tables.",
+      "seating_overview_help": "Insert seating order in the form 1-2-3-4. Use multiple lines for simultaneous tables. Leave an empty line between one game and the next."
     },
     "game": {
       "name": "game",

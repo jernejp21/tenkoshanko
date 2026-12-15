@@ -2,30 +2,43 @@
 {% load statistika_i18n %}
 
 {% block content %}
-{% t "format.date" as date_format %}
 <h1>{% t "site.seating" %}</h1>
 {% if event %}
-<div class="table-wrap">
-  <table>
-    <thead>
-      <tr>
-        <th>{% t "event_list.event" %}</th>
-        <th>{% t "event_list.date" %}</th>
-        <th>{% t "event_list.location" %}</th>
-        <th class="num">{% t "event_list.players" %}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for key, game in seating_overview.items %}
-      <tr>
-        <td>Igra {{ key }}</td>
-        <td>{{ game }}</td>
-        
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</div>
+  {% for game_number, tables in seating_overview.items %}
+  <div class="seating-game">
+    <h2>{% t "seating_overview.game" number=game_number %}</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>{% t "seating_overview.table_header" %}</th>
+            <th>{% t "event_list.players" %}</th>
+            <th></th>
+            <th></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for players in tables %}
+          <tr>
+            <th scope="row">{% t "seating_overview.table" number=forloop.counter %}</th>
+            <td><span class="ton">東</span> {{ players.0 }}</td>
+            <td><span class="nan">南</span> {{ players.1 }}</td>
+            <td><span class="sha">西</span> {{ players.2 }}</td>
+            <td><span class="pei">北</span> {{ players.3 }}</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="2" class="empty">{% t "seating_overview.empty" %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% empty %}
+  <p class="empty">{% t "event_list.empty" %}</p>
+  {% endfor %}
 {% else %}
 <p class="empty">{% t "event_list.empty" %}</p>
 {% endif %}
