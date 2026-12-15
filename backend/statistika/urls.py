@@ -12,4 +12,5 @@ urlpatterns = [
         views.player_detail,
         name='player_detail',
     ),
+    path('dogodek/<int:event_id>/seating/', views.seating_overview, name='seating_overview'),
 ]

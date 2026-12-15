@@ -3,7 +3,8 @@
     "name": "Mahjong statistika",
     "events": "Dogodki",
     "admin": "Administracija",
-    "language": "Jezik"
+    "language": "Jezik",
+    "seating": "Sedežni red"
   },
   "format": {
     "date": "Y-m-d",
@@ -75,7 +76,8 @@
     "game_results_summary": "igralci (končne točke)",
     "game_date_time": "datum in čas",
     "new_game": "Nova igra",
-    "game_label": "Igra {pk} ({played_at})"
+    "game_label": "Igra {pk} ({played_at})",
+    "seating": "Sedežni red"
   },
   "models": {
     "player": {
@@ -103,7 +105,9 @@
       "uma_3": "uma za 3. mesto",
       "uma_4": "uma za 4. mesto",
       "check_points_sum": "preverjaj vsoto točk",
-      "check_points_sum_help": "Vsota končnih točk in pologa v vsaki igri mora biti enaka 4 × začetne točke."
+      "check_points_sum_help": "Vsota končnih točk in pologa v vsaki igri mora biti enaka 4 × začetne točke.",
+      "seating_overview": "sedežni red po mizah.",
+      "seating_overview_help": "Vstavi sedežni red v obliki 1-2-3-4. Za sočasne mize uporabi več vrstic. Med eno in drugo igro pusti eno prazno vrstico."
     },
     "game": {
       "name": "igra",
@@ -123,6 +127,10 @@
       "penalty": "kazni",
       "penalty_help": "Točke, ki se odštejejo od končnega rezultata igralca. Ne vplivajo na uvrstitev. Vpiši kot 1, 10, 20.",
       "unique_player": "Ta igralec je v tej igri že vpisan."
+    },
+    "seating": {
+      
+      "seating_overview_help": "Pregled razporeditve igralcev po mizah."
     }
   },
   "errors": {

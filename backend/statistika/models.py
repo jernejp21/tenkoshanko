@@ -54,6 +54,11 @@ class Event(models.Model):
         default=True,
         help_text=T('models.event.check_points_sum_help'),
     )
+    seating_overview = models.TextField(
+        T('models.event.seating_overview'),
+        blank=True,
+        help_text=T('models.event.seating_overview_help'),
+    )
 
     class Meta:
         ordering = ['-date', 'name']

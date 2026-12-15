@@ -1,0 +1,32 @@
+{% extends "statistika/base.html" %}
+{% load statistika_i18n %}
+
+{% block content %}
+{% t "format.date" as date_format %}
+<h1>{% t "site.seating" %}</h1>
+{% if event %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>{% t "event_list.event" %}</th>
+        <th>{% t "event_list.date" %}</th>
+        <th>{% t "event_list.location" %}</th>
+        <th class="num">{% t "event_list.players" %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for key, game in seating_overview.items %}
+      <tr>
+        <td>Igra {{ key }}</td>
+        <td>{{ game }}</td>
+        
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="empty">{% t "event_list.empty" %}</p>
+{% endif %}
+{% endblock %}
