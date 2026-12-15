@@ -59,6 +59,7 @@ class EventAdmin(admin.ModelAdmin):
                 'description': T('admin.scoring_description'),
             },
         ),
+        (T('admin.seating'), {'fields': ('seating_overview',)}),
         (T('admin.games'), {'fields': ('games_overview',)}),
     )
     

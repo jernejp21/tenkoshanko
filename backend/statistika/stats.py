@@ -92,6 +92,13 @@ def event_players(event):
     """Players registered on the event plus anyone who has played a game in it."""
     return Player.objects.filter(Q(events=event) | Q(game_results__game__event=event)).distinct()
 
+def event_player_by_id(event, player_id):
+    """Return the player with the given ID registered for the event."""
+    if not Player.objects.filter(Q(events=event), pk=player_id).exists():
+        raise ValueError(f"Player with ID {player_id} not found in event {event.id}")
+    ret_val = Player.objects.filter(Q(events=event), pk=player_id)[0] # The list should have exactly one element!
+    return ret_val
+
 
 def event_stats(event) -> list[Standing]:
     """Return the event's stats"""
