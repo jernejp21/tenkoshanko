@@ -35,7 +35,7 @@ class Standing:
     games: int = 0
     total: Fraction = Fraction(0)
     placement_counts: list[int] = field(default_factory=lambda: [0] * PLAYERS_PER_GAME)
-    max_score: int = 0
+    max_score: int = -0xFFFFFFFF
     last_place_evasion: Fraction = Fraction(0)
 
     @property
