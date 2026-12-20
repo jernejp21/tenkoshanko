@@ -13,6 +13,13 @@ class EventAdminForm(forms.ModelForm):
         model = Event
         fields = '__all__'
 
+        widgets = {
+            'uma_1': forms.TelInput(attrs={'size': 5}),
+            'uma_2': forms.TelInput(attrs={'size': 5}),
+            'uma_3': forms.TelInput(attrs={'size': 5}),
+            'uma_4': forms.TelInput(attrs={'size': 5}),
+        }
+
     def clean_players(self):
         players = self.cleaned_data['players']
         if self.instance.id is None:
@@ -36,6 +43,8 @@ class GameResultFormSet(BaseInlineFormSet):
 
     def add_fields(self, form, index):
         super().add_fields(form, index)
+        if 'points' in form.fields:
+            form.fields['points'].widget = forms.TelInput(attrs={'size': 6})
         if self.event_id is not None and 'player' in form.fields:
             player_field = form.fields['player']
             player_field.queryset = player_field.queryset.filter(events=self.event_id)
