@@ -35,7 +35,7 @@ class Standing:
     games: int = 0
     total: Fraction = Fraction(0)
     placement_counts: list[int] = field(default_factory=lambda: [0] * PLAYERS_PER_GAME)
-    max_score: int = -0xFFFFFFFF
+    max_score: int = None
     last_place_evasion: Fraction = Fraction(0)
 
     @property
@@ -108,7 +108,10 @@ def event_stats(event) -> list[Standing]:
             standing = stats_dict[scored_result.player.id ]
             standing.games += 1
             standing.total += scored_result.score
-            standing.max_score = max(scored_result.points, standing.max_score)
+            if standing.max_score is None:
+                standing.max_score = scored_result.points
+            else:
+                standing.max_score = max(scored_result.points, standing.max_score)
             standing.placement_counts[scored_result.placement - 1] += 1
 
     for _key, standing in stats_dict.items():
