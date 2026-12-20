@@ -73,7 +73,7 @@
         <tr>
           <td class="num">{% if score.rank %}{% t "format.ordinal" number=score.rank %}{% else %}-{% endif %}</td>
           <td><a href="{% url 'statistika:player_detail' event.id score.player.id %}">{{ score.player.name }}</a></td>
-          <td>{{ score.max_score }}</td>
+          <td>{{ score.max_score|default:"-" }}</td>
         </tr>
         {% endfor %}
       </tbody>
